@@ -1,0 +1,9 @@
+Environment setup.
+1. Docker setup
+- click the link https://docs.docker.com/desktop/
+-scroll down and click Windows in Install Docker Desktop
+-Click Docker Desktop for Windows -x86_64
+-It will start to download.
+-Wait for the download to complete 
+-Run or double click the Docker Desktop Installer.exe to install
+-
