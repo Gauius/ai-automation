@@ -1,0 +1,126 @@
+{
+  "name": "Webhook vuln priority",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "vuln-priority",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [
+        -432,
+        -16
+      ],
+      "id": "bbcfd6a3-0fbc-4230-b2e2-4c73c8ae20b7",
+      "name": "Webhook",
+      "webhookId": "7b9bc8df-2e14-48cc-a999-17b5fd0562d3"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "8e4cdb4a-0140-42dc-b2dc-7bef62e74f01",
+              "name": "priority",
+              "value": "={{ $json.body.cvss >= 9 ? \"Critical\" : $json.body.cvss >= 7 ? \"High\" : \"Medium\" }}",
+              "type": "string"
+            },
+            {
+              "id": "b7f8278d-2c3b-4e4a-acb0-ffd344cb3c8d",
+              "name": "checked_at",
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
+            },
+            {
+              "id": "c6b91013-263a-48ea-b372-ee21cdc172fc",
+              "name": "cve",
+              "value": "={{ $json.body.cve }}",
+              "type": "string"
+            },
+            {
+              "id": "1f579233-c995-4389-b3ff-a73ed5e02b29",
+              "name": "host",
+              "value": "={{ $json.body.host }}",
+              "type": "string"
+            },
+            {
+              "id": "37bb3427-a80d-4892-bbfd-89c2493d230d",
+              "name": "cvss",
+              "value": "={{ $json.body.cvss }}",
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -208,
+        -16
+      ],
+      "id": "53913a2e-3142-462b-9cc6-d6db92658ad2",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        16,
+        -16
+      ],
+      "id": "5d522da4-86bf-4d6e-a190-0d8a2a023cc9",
+      "name": "Respond to Webhook"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "29976c6c-1219-4134-86ed-6ec3f88b8a24",
+  "meta": {
+    "instanceId": "46cb5f5af39929c1066e56ab86b0d9bcffc183ba8923e4793a31f3ee204b92b6"
+  },
+  "nodeGroups": [],
+  "id": "dtjHh1QBJ0EWv5y6",
+  "tags": [
+    {
+      "name": "portfolio",
+      "id": "3SYkhIfh6i68yc1M",
+      "updatedAt": "2026-12-03T08:59:59.091Z",
+      "createdAt": "2026-12-03T08:59:59.091Z"
+    }
+  ]
+}

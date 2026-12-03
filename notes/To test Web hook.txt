@@ -1,0 +1,31 @@
+To test Web hook.
+1. Create or import the Vulnerability Priority Flow.
+2. Execute.
+3. Run below command in PS to test
+Edit CVSS values to see the priority
+
+PS C:\ai-automation\n8n> $body = '{"cve":"CVE-2024-3400","host":"server-a.example.com","cvss":7.5}'
+PS C:\ai-automation\n8n> Invoke-RestMethod -Method Post -Uri "http://localhost:5678/webhook-test/vuln-priority" -ContentType "application/json" -Body $body
+
+
+priority   : High
+checked_at : 2026-12-03T17:24:55.483+08:00
+cve        : CVE-2024-3400
+host       : server-a.example.com
+cvss       : 7.5
+
+
+
+PS C:\ai-automation\n8n> $body = '{"cve":"CVE-2024-3400","host":"server-a.example.com","cvss":5}'
+PS C:\ai-automation\n8n> Invoke-RestMethod -Method Post -Uri "http://localhost:5678/webhook-test/vuln-priority" -ContentType "application/json" -Body $body
+
+
+priority   : Medium
+checked_at : 2026-12-03T17:25:56.635+08:00
+cve        : CVE-2024-3400
+host       : server-a.example.com
+cvss       : 5
+
+
+
+PS C:\ai-automation\n8n>
