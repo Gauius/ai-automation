@@ -7,10 +7,7 @@
       },
       "type": "@n8n/n8n-nodes-langchain.chatTrigger",
       "typeVersion": 1.5,
-      "position": [
-        0,
-        0
-      ],
+      "position": [0, 0],
       "id": "3494c6aa-3767-469b-a1f3-a8dfa67d6c39",
       "name": "When chat message received",
       "webhookId": "65336c71-48d7-452e-836c-7889021a8fb5"
@@ -23,10 +20,7 @@
       },
       "type": "@n8n/n8n-nodes-langchain.agent",
       "typeVersion": 3.1,
-      "position": [
-        176,
-        0
-      ],
+      "position": [176, 0],
       "id": "a494419b-e26d-41b6-b550-4ec33532322c",
       "name": "AI Agent"
     },
@@ -42,10 +36,7 @@
       },
       "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
       "typeVersion": 1.6,
-      "position": [
-        64,
-        192
-      ],
+      "position": [64, 192],
       "id": "7723bbd5-3bc3-4f2c-acab-2e8ecf772106",
       "name": "Anthropic Chat Model",
       "credentials": {
@@ -59,10 +50,7 @@
       "parameters": {},
       "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
       "typeVersion": 1.4,
-      "position": [
-        192,
-        208
-      ],
+      "position": [192, 208],
       "id": "77bdcf54-a2c1-4f59-b008-74f5b3ee2be8",
       "name": "Simple Memory"
     },
@@ -79,10 +67,7 @@
       },
       "type": "n8n-nodes-base.dataTableTool",
       "typeVersion": 1.1,
-      "position": [
-        352,
-        192
-      ],
+      "position": [352, 192],
       "id": "31df9180-6517-4527-a294-89e545f5ded1",
       "name": "GetCustomers"
     },
@@ -96,7 +81,7 @@
           "parameters": [
             {
               "name": "X-Assessment-ID",
-              "value": "212c8731caee0c1acdd8829eb538d77d"
+              "value": "YOUR_ASSESSMENT_ID"
             }
           ]
         },
@@ -104,10 +89,7 @@
       },
       "type": "n8n-nodes-base.httpRequestTool",
       "typeVersion": 4.5,
-      "position": [
-        496,
-        176
-      ],
+      "position": [496, 176],
       "id": "66fb15d0-6061-45f0-a459-5c8f57031700",
       "name": "GetOrderData",
       "credentials": {
