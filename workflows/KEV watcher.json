@@ -1,0 +1,303 @@
+{
+  "name": "KEV watcher",
+  "nodes": [
+    {
+      "parameters": {
+        "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        -320,
+        -16
+      ],
+      "id": "6695fbe7-bbce-4199-bbb2-8a7f930f1f43",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "vulnerabilities",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1.1,
+      "position": [
+        -176,
+        -16
+      ],
+      "id": "098022e2-e4fe-4742-87a5-755a45452d9f",
+      "name": "Split Out"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "5befdb13-3575-49dd-b0f0-756de575fb82",
+              "leftValue": "={{ $json.dateAdded }}",
+              "rightValue": "={{ $now.minus({days: 10}).toISODate() }}",
+              "operator": {
+                "type": "dateTime",
+                "operation": "after"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.4,
+      "position": [
+        -32,
+        -16
+      ],
+      "id": "299a4724-bce6-424c-8e32-1c9fd44edaf6",
+      "name": "Filter"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "3a80931c-9e6d-4c5d-81e1-f1cd31dd9fe6",
+              "name": "=cve",
+              "value": "={{ $json.cveID }}",
+              "type": "string"
+            },
+            {
+              "id": "a21ac5d9-c258-4e1f-8229-4ca95d01c3cc",
+              "name": "=vendor",
+              "value": "={{ $json.vendorProject }}",
+              "type": "string"
+            },
+            {
+              "id": "ff31142b-477c-4453-a2bf-92e8a92e6e57",
+              "name": "product",
+              "value": "={{ $json.product }}",
+              "type": "string"
+            },
+            {
+              "id": "29e7d78c-3549-4c15-9f0b-12689ccc6f7e",
+              "name": "Name",
+              "value": "={{ $json.vulnerabilityName }}",
+              "type": "string"
+            },
+            {
+              "id": "7715957a-b9ea-4e10-8679-5bc9de99d8bd",
+              "name": "dateAdded",
+              "value": "={{ $json.dateAdded }}",
+              "type": "string"
+            },
+            {
+              "id": "7a563e39-af8c-458b-85cb-7ec1acc51a68",
+              "name": "dueDate",
+              "value": "={{ $json.dueDate }}",
+              "type": "string"
+            },
+            {
+              "id": "172925c9-0531-4055-866f-52b4cbac709d",
+              "name": "Ransomware",
+              "value": "={{ $json.knownRansomwareCampaignUse }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        128,
+        -16
+      ],
+      "id": "94da2b79-2a36-4b3b-bc25-882f883a0026",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "sortFieldsUi": {
+          "sortField": [
+            {
+              "fieldName": "dateAdded",
+              "order": "descending"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.sort",
+      "typeVersion": 1,
+      "position": [
+        288,
+        -16
+      ],
+      "id": "027a5c57-ebd2-4c0f-8e38-b57d0cb75f9a",
+      "name": "Sort"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 8
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -464,
+        -16
+      ],
+      "id": "799fcd45-1569-4e34-bc2f-deca560ffaac",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "jsCode": "const vendors = [\"Microsoft\",\"Cisco\",\"Fortinet\",\"Ivanti\",\"VMware\",\"Citrix\"];\nconst rows = $input.all().map(i => i.json).filter(r => vendors.includes(r.vendor));\nif (rows.length === 0) return [{ json: { html: \"<p>No new KEV entries for your vendors.</p>\", count: 0 } }];\nif (rows.length === 0) return [{ json: { html: \"<p>No new KEV entries for your vendors.</p>\", count: 0 } }];\nconst tr = rows.map(r => `<tr><td>${r.cve}</td><td>${r.vendor}</td><td>${r.product}</td><td>${r.dateAdded}</td><td>${r.dueDate}</td><td>${r.ransomware}</td></tr>`).join(\"\");\nconst html = `<h3>KEV watcher: ${rows.length} new entries</h3><table border=\"1\" cellpadding=\"4\"><tr><th>CVE</th><th>Vendor</th><th>Product</th><th>Added</th><th>Due</th><th>Ransomware</th></tr>${tr}</table>`;\nreturn [{ json: { html, count: rows.length } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        -16
+      ],
+      "id": "f0fb7c0b-8764-436f-b2cf-640cc7717a18",
+      "name": "Build the email",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "fromEmail": "kev@example.com",
+        "toEmail": "me@example.com",
+        "subject": "=KEV watcher: {{ $json.count }} new",
+        "html": "={{ $json.html }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        640,
+        -16
+      ],
+      "id": "92593692-f5f4-44ef-b9e2-2dea24e1a905",
+      "name": "Send an Email",
+      "webhookId": "21ff7a98-3787-4173-8ab7-dd7a9fff81b3",
+      "credentials": {
+        "smtp": {
+          "id": "4RV69bcnVlbTBGpn",
+          "name": "SMTP account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Split Out",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out": {
+      "main": [
+        [
+          {
+            "node": "Filter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Sort",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sort": {
+      "main": [
+        [
+          {
+            "node": "Build the email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build the email": {
+      "main": [
+        [
+          {
+            "node": "Send an Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "39e17049-4a68-48eb-9fdf-e150dd263d9a",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "46cb5f5af39929c1066e56ab86b0d9bcffc183ba8923e4793a31f3ee204b92b6"
+  },
+  "nodeGroups": [],
+  "id": "DikexmmOC8SESW91",
+  "tags": [
+    {
+      "updatedAt": "2026-12-03T08:59:59.091Z",
+      "createdAt": "2026-12-03T08:59:59.091Z",
+      "id": "3SYkhIfh6i68yc1M",
+      "name": "portfolio"
+    }
+  ]
+}
