@@ -5,10 +5,7 @@
       "parameters": {},
       "type": "n8n-nodes-base.manualTrigger",
       "typeVersion": 1,
-      "position": [
-        0,
-        0
-      ],
+      "position": [0, 0],
       "id": "15d74a9c-c5fb-4c84-9daf-bedc3538642e",
       "name": "When clicking ‘Execute workflow’"
     },
@@ -22,7 +19,7 @@
           "parameters": [
             {
               "name": "x-assessment-id ",
-              "value": "212c8731caee0c1acdd8829eb538d77d"
+              "value": "YOUR_ASSESSMENT_ID"
             }
           ]
         },
@@ -30,10 +27,7 @@
       },
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.5,
-      "position": [
-        208,
-        -64
-      ],
+      "position": [208, -64],
       "id": "223faf34-8e16-4e8f-b502-04dea111009f",
       "name": "GetOrderData",
       "credentials": {
@@ -56,10 +50,7 @@
       },
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1.1,
-      "position": [
-        224,
-        160
-      ],
+      "position": [224, 160],
       "id": "64879e0a-3ceb-45b9-8bc0-9b730cf3e84a",
       "name": "GetCustomers"
     },
@@ -79,10 +70,7 @@
       },
       "type": "n8n-nodes-base.merge",
       "typeVersion": 3.2,
-      "position": [
-        432,
-        48
-      ],
+      "position": [432, 48],
       "id": "1d691543-aeab-4df6-a5d9-cb9b788e59f5",
       "name": "Merge"
     },
@@ -103,10 +91,7 @@
       },
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.5,
-      "position": [
-        656,
-        48
-      ],
+      "position": [656, 48],
       "id": "ea501b67-7de1-4daf-8cf1-f101a74a02e1",
       "name": "CalculateTotal"
     },
@@ -124,10 +109,7 @@
       },
       "type": "n8n-nodes-base.sort",
       "typeVersion": 1,
-      "position": [
-        880,
-        48
-      ],
+      "position": [880, 48],
       "id": "5c16de20-c650-4db8-beeb-60784c6bf02c",
       "name": "SortByTotal"
     },
@@ -157,10 +139,7 @@
       },
       "type": "n8n-nodes-base.filter",
       "typeVersion": 2.4,
-      "position": [
-        1104,
-        48
-      ],
+      "position": [1104, 48],
       "id": "36341f42-894b-4f52-98e2-08af86b441d5",
       "name": "Filter"
     },
@@ -172,10 +151,7 @@
       },
       "type": "n8n-nodes-base.convertToFile",
       "typeVersion": 1.2,
-      "position": [
-        1328,
-        48
-      ],
+      "position": [1328, 48],
       "id": "a8eeedb9-670d-44cb-a50e-c5b9ae775d60",
       "name": "ConvertToCSV"
     },
@@ -190,7 +166,7 @@
           "parameters": [
             {
               "name": "x-assessment-id",
-              "value": "212c8731caee0c1acdd8829eb538d77d"
+              "value": "YOUR_ASSESSMENT_ID"
             }
           ]
         },
@@ -201,10 +177,7 @@
       },
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.5,
-      "position": [
-        1552,
-        48
-      ],
+      "position": [1552, 48],
       "id": "1ee3a0b9-27f5-4014-a9c3-77f696a7a79b",
       "name": "UploadReport",
       "credentials": {
@@ -234,10 +207,7 @@
       },
       "type": "n8n-nodes-base.summarize",
       "typeVersion": 1.1,
-      "position": [
-        1104,
-        -144
-      ],
+      "position": [1104, -144],
       "id": "85ee3c92-501c-4656-96e4-dc83e3d4d995",
       "name": "SummarizeByRegion"
     },
@@ -255,10 +225,7 @@
       },
       "type": "n8n-nodes-base.sort",
       "typeVersion": 1,
-      "position": [
-        1328,
-        -144
-      ],
+      "position": [1328, -144],
       "id": "507fd73a-59ed-4fa2-b4b4-f5eed6a9c9cf",
       "name": "SortSummary"
     },
@@ -270,10 +237,7 @@
       },
       "type": "n8n-nodes-base.convertToFile",
       "typeVersion": 1.2,
-      "position": [
-        1552,
-        -144
-      ],
+      "position": [1552, -144],
       "id": "0396ed0a-9d59-4534-95af-9d1d37e9ed91",
       "name": "Convert to File"
     },
@@ -293,10 +257,7 @@
       },
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.5,
-      "position": [
-        1536,
-        -304
-      ],
+      "position": [1536, -304],
       "id": "37a04e15-689b-40c9-be22-cea3fd67eec3",
       "name": "BuildDiscordMessage"
     },
@@ -308,10 +269,7 @@
       },
       "type": "n8n-nodes-base.discord",
       "typeVersion": 2,
-      "position": [
-        1760,
-        -304
-      ],
+      "position": [1760, -304],
       "id": "7b92edbf-da38-4986-9c43-fcd4f3f41dbe",
       "name": "SendToDiscord",
       "webhookId": "ba323cd4-54cb-40c7-b7bd-538704e98669",
@@ -336,10 +294,7 @@
       },
       "type": "n8n-nodes-base.summarize",
       "typeVersion": 1.1,
-      "position": [
-        896,
-        256
-      ],
+      "position": [896, 256],
       "id": "f02d090e-3b20-4df9-b677-c6028a079453",
       "name": "TotalOrderTotal"
     }
@@ -450,9 +405,7 @@
       ]
     },
     "UploadReport": {
-      "main": [
-        []
-      ]
+      "main": [[]]
     },
     "SummarizeByRegion": {
       "main": [
@@ -482,9 +435,7 @@
       ]
     },
     "Convert to File": {
-      "main": [
-        []
-      ]
+      "main": [[]]
     },
     "BuildDiscordMessage": {
       "main": [
