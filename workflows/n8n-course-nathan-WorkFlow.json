@@ -5,10 +5,7 @@
       "parameters": {},
       "type": "n8n-nodes-base.manualTrigger",
       "typeVersion": 1,
-      "position": [
-        -32,
-        96
-      ],
+      "position": [-32, 96],
       "id": "ebed02dc-984a-4403-829d-ebc014fec0ca",
       "name": "Trigger Manually"
     },
@@ -38,10 +35,7 @@
       },
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.4,
-      "position": [
-        448,
-        0
-      ],
+      "position": [448, 0],
       "id": "d1c0f777-9ca5-46d6-a399-92ac9149df9c",
       "name": "Check Order Status"
     },
@@ -67,10 +61,7 @@
       },
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.5,
-      "position": [
-        672,
-        -128
-      ],
+      "position": [672, -128],
       "id": "ccb65298-15ad-4344-aae3-14acc9cc8555",
       "name": "Set Processing Data"
     },
@@ -124,10 +115,7 @@
       },
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1.1,
-      "position": [
-        896,
-        -128
-      ],
+      "position": [896, -128],
       "id": "f0bceb0f-8b93-4c9c-81b3-45fe4190fd9b",
       "name": "Upsert row(s)"
     },
@@ -137,10 +125,7 @@
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [
-        672,
-        96
-      ],
+      "position": [672, 96],
       "id": "5fdb763c-ff34-495e-8a32-c9d028193be3",
       "name": "Code in JavaScript"
     },
@@ -152,10 +137,7 @@
       },
       "type": "n8n-nodes-base.discord",
       "typeVersion": 2,
-      "position": [
-        896,
-        96
-      ],
+      "position": [896, 96],
       "id": "abfad104-b352-45f9-9060-059a3c284180",
       "name": "Discord",
       "webhookId": "aece423b-97c7-4642-81a4-ae2da138374f",
@@ -176,7 +158,7 @@
           "parameters": [
             {
               "name": "x-assessment-id",
-              "value": "212c8731caee0c1acdd8829eb538d77d"
+              "value": "YOUR_ASSESSMENT_ID"
             }
           ]
         },
@@ -184,10 +166,7 @@
       },
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.5,
-      "position": [
-        224,
-        0
-      ],
+      "position": [224, 0],
       "id": "9d9fed70-d47a-4c47-8b80-e793d420e027",
       "name": "GetDataFromWarehouse",
       "credentials": {
@@ -203,9 +182,7 @@
           "interval": [
             {
               "field": "weeks",
-              "triggerAtDay": [
-                1
-              ],
+              "triggerAtDay": [1],
               "triggerAtHour": 9
             }
           ]
@@ -213,10 +190,7 @@
       },
       "type": "n8n-nodes-base.scheduleTrigger",
       "typeVersion": 1.4,
-      "position": [
-        -32,
-        -112
-      ],
+      "position": [-32, -112],
       "id": "4d8d37d3-29c8-49b4-bf14-815d34113fea",
       "name": "TriggerMondays9am"
     }
