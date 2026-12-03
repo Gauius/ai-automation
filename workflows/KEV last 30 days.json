@@ -1,0 +1,234 @@
+{
+  "name": "KEV last 30 days",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -496,
+        -16
+      ],
+      "id": "996433f3-f0f0-42b1-b4d8-4337772b967f",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        -272,
+        -16
+      ],
+      "id": "398f2e5b-ae01-4bf6-88d1-518ef806ce4f",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "vulnerabilities",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1.1,
+      "position": [
+        -48,
+        -16
+      ],
+      "id": "80ea2eb0-d1d5-4831-8d72-45dbd9847a6d",
+      "name": "Split Out"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "5befdb13-3575-49dd-b0f0-756de575fb82",
+              "leftValue": "={{ $json.dateAdded }}",
+              "rightValue": "={{ $now.minus({days: 10}).toISODate() }}",
+              "operator": {
+                "type": "dateTime",
+                "operation": "after"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.4,
+      "position": [
+        176,
+        -16
+      ],
+      "id": "fb06dfb6-440a-416c-b8bd-8fabed2f4cf0",
+      "name": "Filter"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "3a80931c-9e6d-4c5d-81e1-f1cd31dd9fe6",
+              "name": "=cve",
+              "value": "={{ $json.cveID }}",
+              "type": "string"
+            },
+            {
+              "id": "a21ac5d9-c258-4e1f-8229-4ca95d01c3cc",
+              "name": "=vendor",
+              "value": "={{ $json.vendorProject }}",
+              "type": "string"
+            },
+            {
+              "id": "ff31142b-477c-4453-a2bf-92e8a92e6e57",
+              "name": "product",
+              "value": "={{ $json.product }}",
+              "type": "string"
+            },
+            {
+              "id": "29e7d78c-3549-4c15-9f0b-12689ccc6f7e",
+              "name": "Name",
+              "value": "={{ $json.vulnerabilityName }}",
+              "type": "string"
+            },
+            {
+              "id": "7715957a-b9ea-4e10-8679-5bc9de99d8bd",
+              "name": "dateAdded",
+              "value": "={{ $json.dateAdded }}",
+              "type": "string"
+            },
+            {
+              "id": "7a563e39-af8c-458b-85cb-7ec1acc51a68",
+              "name": "dueDate",
+              "value": "={{ $json.dueDate }}",
+              "type": "string"
+            },
+            {
+              "id": "172925c9-0531-4055-866f-52b4cbac709d",
+              "name": "Ransomware",
+              "value": "={{ $json.knownRansomwareCampaignUse }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        400,
+        -16
+      ],
+      "id": "ca9e7c69-2b0e-43f1-9c7b-a414357f129f",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "sortFieldsUi": {
+          "sortField": [
+            {
+              "fieldName": "dateAdded",
+              "order": "descending"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.sort",
+      "typeVersion": 1,
+      "position": [
+        624,
+        -16
+      ],
+      "id": "df25323e-d123-49ca-bc9f-c3bae42497de",
+      "name": "Sort"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Split Out",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out": {
+      "main": [
+        [
+          {
+            "node": "Filter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Sort",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "249c78c1-03a6-48f2-9868-aeda01acc28d",
+  "meta": {
+    "instanceId": "46cb5f5af39929c1066e56ab86b0d9bcffc183ba8923e4793a31f3ee204b92b6"
+  },
+  "nodeGroups": [],
+  "id": "95IeQxV8KJ1QOP27",
+  "tags": [
+    {
+      "name": "portfolio",
+      "id": "3SYkhIfh6i68yc1M",
+      "updatedAt": "2026-12-03T08:59:59.091Z",
+      "createdAt": "2026-12-03T08:59:59.091Z"
+    }
+  ]
+}
