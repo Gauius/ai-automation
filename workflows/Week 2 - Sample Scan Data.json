@@ -1,0 +1,259 @@
+{
+  "name": "Week 2 - Sample Scan Data",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -368,
+        -32
+      ],
+      "id": "893549e7-f997-4bc6-8322-1e7d18495d07",
+      "name": "ManualTrigger"
+    },
+    {
+      "parameters": {
+        "jsCode": "const hosts = ['web01','web02','db01','mail01','vpn01','HR-LAPTOP-07'];\nconst sevs = ['Critical','High','Medium','Low','critical',' HIGH ','info',''];\nconst cves = ['CVE-2024-3400','CVE-2023-4966','CVE-2024-21887','CVE-2023-34362','CVE-2024-1709','CVE-2021-44228'];\nconst rows = [];\nfor (let n = 1; n <= 50; n++) {\n  const pick = a => a[Math.floor(Math.random() * a.length)];\n  rows.push({ json: {\n    id: n,\n    host: pick(hosts),\n    ip: `10.0.${Math.floor(n / 10)}.${n}`,\n    cve: pick(cves),\n    severity: pick(sevs),\n    cvss: (Math.random() * 10).toFixed(1),\n    found: new Date(Date.now() - n * 86400000).toISOString().slice(0, 10)\n  }});\n}\nrows.push(rows[3], rows[7]); // duplicates on purpose\nreturn rows;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -192,
+        -32
+      ],
+      "id": "2740299b-c71d-4a7d-aaa7-5bc52855ec8d",
+      "name": "GenerateScan"
+    },
+    {
+      "parameters": {
+        "jsCode": "const valid = ['Critical','High','Medium','Low','Info'];\nconst seen = new Set();\nconst out = [];\nfor (const i of $('GenerateScan').all()) {\n  const r = i.json;\n  if (seen.has(r.id)) continue; // remove duplicates\n  seen.add(r.id);\n  let sev = (r.severity || '').trim().toLowerCase();\n  sev = sev.charAt(0).toUpperCase() + sev.slice(1);\n  out.push({ json: {\n    ...r,\n    host: r.host.toLowerCase(),\n    severity: valid.includes(sev) ? sev : 'Unknown',\n    cvss: Number(r.cvss)\n  }});\n}\nreturn out;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -32,
+        -32
+      ],
+      "id": "eae11161-566f-4c4c-a0cf-49e7834f3d3c",
+      "name": "CleanScan"
+    },
+    {
+      "parameters": {
+        "fieldsToSummarize": {
+          "values": [
+            {
+              "field": "id"
+            }
+          ]
+        },
+        "fieldsToSplitBy": "severity",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.summarize",
+      "typeVersion": 1.1,
+      "position": [
+        192,
+        -176
+      ],
+      "id": "539a2a4d-6d92-4674-a49d-cf5f3e570ff0",
+      "name": "SummarizeBySeverity"
+    },
+    {
+      "parameters": {
+        "jsCode": "const order = ['Critical','High','Medium','Low','Info','Unknown'];\nreturn $('SummarizeBySeverity').all()\n  .map(i => ({ Severity: i.json.severity, Count: i.json.count_id }))\n  .sort((a, b) => order.indexOf(a.Severity) - order.indexOf(b.Severity))\n  .map(r => ({ json: r }));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        368,
+        -176
+      ],
+      "id": "d8597c8e-2a2d-4b04-9d48-2fff122d1485",
+      "name": "FormatSummary"
+    },
+    {
+      "parameters": {
+        "operation": "convertToHtmlTable",
+        "options": {
+          "capitalize": true,
+          "customStyling": false,
+          "caption": "Vulnerability Scan Summary",
+          "tableAttributes": "border=\"1\" cellpadding=\"6\""
+        }
+      },
+      "type": "n8n-nodes-base.html",
+      "typeVersion": 1.2,
+      "position": [
+        512,
+        -176
+      ],
+      "id": "d5aa85d9-3e3e-4b13-ace4-41b0b27a62a6",
+      "name": "BuildHTMLTable"
+    },
+    {
+      "parameters": {
+        "options": {
+          "fileName": "sample_scan.csv"
+        }
+      },
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.2,
+      "position": [
+        176,
+        32
+      ],
+      "id": "3f432497-1aa6-4add-a588-672cca4d9ff3",
+      "name": "BuildCSVFile"
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        432,
+        48
+      ],
+      "id": "3071d3a0-01e7-4fa9-b318-d4da744964cc",
+      "name": "GenerateReport"
+    },
+    {
+      "parameters": {
+        "fromEmail": "scanner@example.com",
+        "toEmail": "CyberTeam@example.com",
+        "subject": "=Vulnerability Scan Summary - {{ $now.format('yyyy-MM-dd') }}",
+        "html": "={{ $json.table }}",
+        "options": {
+          "fileAttachments": "data"
+        }
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        608,
+        48
+      ],
+      "id": "deb0cf36-4e57-4147-afbf-218074f405f5",
+      "name": "Send an Email",
+      "webhookId": "c75432ab-79fd-4cec-b2ac-bf24d74b028c",
+      "credentials": {
+        "smtp": {
+          "id": "4RV69bcnVlbTBGpn",
+          "name": "SMTP account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "ManualTrigger": {
+      "main": [
+        [
+          {
+            "node": "GenerateScan",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GenerateScan": {
+      "main": [
+        [
+          {
+            "node": "CleanScan",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "CleanScan": {
+      "main": [
+        [
+          {
+            "node": "BuildCSVFile",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "SummarizeBySeverity",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "SummarizeBySeverity": {
+      "main": [
+        [
+          {
+            "node": "FormatSummary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "FormatSummary": {
+      "main": [
+        [
+          {
+            "node": "BuildHTMLTable",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "BuildCSVFile": {
+      "main": [
+        [
+          {
+            "node": "GenerateReport",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "BuildHTMLTable": {
+      "main": [
+        [
+          {
+            "node": "GenerateReport",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GenerateReport": {
+      "main": [
+        [
+          {
+            "node": "Send an Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "a6dcf676-91fe-4295-b7a8-ab7e3750dbc2",
+  "meta": {
+    "instanceId": "46cb5f5af39929c1066e56ab86b0d9bcffc183ba8923e4793a31f3ee204b92b6"
+  },
+  "nodeGroups": [],
+  "id": "eURHGpsBDuAcPbT9",
+  "tags": []
+}
