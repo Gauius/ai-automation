@@ -1,0 +1,201 @@
+Plugin ID,Plugin Name,Severity,CVSS v3 Base Score,CVE,Host,IP Address,Port,Protocol,Solution,First Seen,Last Seen
+151370,Windows TCP/IP IPv6 RCE,Critical,9.8,CVE-2024-38063,SRV-WEB-02,10.99.1.196,0,tcp,Apply the August 2024 Microsoft security update.,2026-02-11,2026-02-11
+152329,Polkit pkexec Local Privilege Escalation (PwnKit),High,7.8,CVE-2021-4034,SRV-WEB-03,10.99.11.180,0,tcp,Update the polkit package.,2026-05-08,2026-06-07
+152740,Apache HTTP Server 2.4.49 Path Traversal,High,7.5,CVE-2021-41773,SRV-DB-04,10.99.35.109,80,tcp,Upgrade Apache HTTP Server to 2.4.51 or later.,2026-09-22,2026-10-17
+153151,SSL Certificate Cannot Be Trusted,Medium,6.5,,WKS-FIN-04,10.99.25.22,443,tcp,Replace the certificate with one from a trusted CA.,2026-02-01,2026-02-07
+153151,SSL Certificate Cannot Be Trusted,Medium,6.5,,SRV-APP-03,10.99.15.37,443,tcp,Replace the certificate with one from a trusted CA.,2026-09-10,2026-09-14
+22964,Service Detection,Info,,,SRV-APP-07,10.99.3.9,443,tcp,n/a,2026-07-26,2026-08-24
+152877,SSL Medium Strength Cipher Suites Supported (SWEET32),High,7.5,CVE-2016-2183,SRV-DB-01,10.99.15.131,443,tcp,Disable 64-bit block ciphers such as 3DES.,2026-02-15,2026-02-25
+11936,OS Identification,Info,,,SRV-APP-03,10.99.15.37,0,tcp,n/a,2026-10-22,2026-11-11
+153288,SMB Signing not required,Medium,5.3,,WKS-HR-05,10.99.23.156,445,tcp,Enforce SMB message signing via Group Policy.,2026-06-08,2026-07-16
+150137,Palo Alto PAN-OS GlobalProtect Command Injection,Critical,10.0,CVE-2024-3400,SRV-WEB-05,10.99.18.41,443,tcp,Upgrade PAN-OS to a fixed version per vendor advisory.,2026-07-13,2026-08-19
+152877,SSL Medium Strength Cipher Suites Supported (SWEET32),High,7.5,CVE-2016-2183,WKS-HR-02,10.99.22.28,443,tcp,Disable 64-bit block ciphers such as 3DES.,2026-07-18,2026-08-08
+150685,Remote Desktop Services RCE (BlueKeep),Critical,9.8,CVE-2019-0708,WKS-FIN-04,10.99.25.22,3389,tcp,Apply the May 2019 Microsoft security update.,2026-04-05,2026-05-01
+150548,Progress MOVEit Transfer SQL Injection,Critical,9.8,CVE-2023-34362,SRV-APP-07,10.99.3.9,443,tcp,Upgrade MOVEit Transfer to a patched release.,2026-07-15,2026-07-25
+153425,SSL/TLS Diffie-Hellman Weak Modulus (Logjam),Low,3.7,CVE-2015-4000,WKS-HR-06,10.99.17.208,443,tcp,Use DH groups of 2048 bits or more.,2026-06-14,2026-07-11
+153425,SSL/TLS Diffie-Hellman Weak Modulus (Logjam),Low,3.7,CVE-2015-4000,SRV-DB-01,10.99.15.131,443,tcp,Use DH groups of 2048 bits or more.,2026-08-25,2026-09-12
+153014,SSH Terrapin Prefix Truncation Weakness,Medium,5.9,CVE-2023-48795,SRV-APP-05,10.99.35.24,22,tcp,Upgrade SSH and disable affected cipher modes.,2026-04-24,2026-04-28
+153288,SMB Signing not required,Medium,5.3,,WKS-HR-05,10.99.23.156,445,tcp,Enforce SMB message signing via Group Policy.,2026-06-08,2026-07-16
+19506,Nessus Scan Information,Info,,,WKS-HR-05,10.99.23.156,0,tcp,n/a,2026-01-28,2026-02-11
+152466,HTTP/2 Rapid Reset Denial of Service,High,7.5,CVE-2023-44487,SRV-APP-02,10.99.18.64,443,tcp,Apply vendor patches for HTTP/2 implementations.,2026-10-09,2026-10-12
+153151,SSL Certificate Cannot Be Trusted,Medium,6.5,,WKS-HR-02,10.99.22.28,443,tcp,Replace the certificate with one from a trusted CA.,2026-03-25,2026-04-09
+151644,Windows Print Spooler RCE (PrintNightmare),High,8.8,CVE-2021-34527,SRV-DB-01,10.99.15.131,445,tcp,Apply the July 2021 update and disable Print Spooler where not needed.,2026-03-13,2026-04-01
+10863,SSL Certificate Information,Info,,,WKS-HR-06,10.99.17.208,443,tcp,n/a,2026-10-07,2026-10-23
+150274,Netlogon Elevation of Privilege (Zerologon),Critical,10.0,CVE-2020-1472,SRV-APP-08,10.99.6.57,445,tcp,Apply the August 2020 Microsoft security update.,2026-08-19,2026-09-23
+151370,Windows TCP/IP IPv6 RCE,Critical,9.8,CVE-2024-38063,WKS-FIN-04,10.99.25.22,0,tcp,Apply the August 2024 Microsoft security update.,2026-04-08,2026-05-09
+150685,Remote Desktop Services RCE (BlueKeep),Critical,9.8,CVE-2019-0708,SRV-WEB-02,10.99.1.196,3389,tcp,Apply the May 2019 Microsoft security update.,2026-09-05,2026-10-03
+153425,SSL/TLS Diffie-Hellman Weak Modulus (Logjam),Low,3.7,CVE-2015-4000,WKS-FIN-03,10.99.8.238,443,tcp,Use DH groups of 2048 bits or more.,2026-05-01,2026-05-15
+150000,Apache Log4j < 2.15.0 Remote Code Execution (Log4Shell),Critical,10.0,CVE-2021-44228,SRV-WEB-03,10.99.11.180,8080,tcp,Upgrade Apache Log4j to 2.17.1 or later.,2026-07-04,2026-07-23
+152603,OpenSSL Heartbeat Information Disclosure (Heartbleed),High,7.5,CVE-2014-0160,SRV-APP-02,10.99.18.64,443,tcp,Upgrade OpenSSL to 1.0.1g or later.,2026-02-15,2026-03-13
+153288,SMB Signing not required,Medium,5.3,,WKS-FIN-04,10.99.25.22,445,tcp,Enforce SMB message signing via Group Policy.,2026-10-26,2026-11-19
+150411,Cisco IOS XE Web UI Privilege Escalation,Critical,10.0,CVE-2023-20198,SRV-DB-02,10.99.39.8,443,tcp,Disable the HTTP server feature and upgrade IOS XE.,2026-10-28,2026-10-29
+152192,Linux Kernel Dirty Pipe Privilege Escalation,High,7.8,CVE-2022-0847,SRV-APP-03,10.99.15.37,0,tcp,Upgrade the Linux kernel to a fixed version.,2026-06-28,2026-06-28
+151918,Microsoft MSDT RCE (Follina),High,7.8,CVE-2022-30190,WKS-FIN-04,10.99.25.22,445,tcp,Apply the June 2022 Microsoft security update.,2026-04-08,2026-04-11
+10863,SSL Certificate Information,Info,,,SRV-WEB-01,10.99.38.73,443,tcp,n/a,2026-07-28,2026-08-20
+153151,SSL Certificate Cannot Be Trusted,Medium,6.5,,WKS-FIN-03,10.99.8.238,443,tcp,Replace the certificate with one from a trusted CA.,2026-05-22,2026-06-11
+10287,Traceroute Information,Info,,,WKS-FIN-01,10.99.3.188,0,tcp,n/a,2026-02-14,2026-02-28
+151507,Fortinet FortiOS SSL VPN Out-of-Bounds Write,Critical,9.8,CVE-2024-21762,SRV-APP-08,10.99.6.57,443,tcp,Upgrade FortiOS to a fixed version.,2026-04-06,2026-04-25
+153288,SMB Signing not required,Medium,5.3,,WKS-HR-02,10.99.22.28,445,tcp,Enforce SMB message signing via Group Policy.,2026-02-11,2026-03-12
+152192,Linux Kernel Dirty Pipe Privilege Escalation,High,7.8,CVE-2022-0847,SRV-WEB-02,10.99.1.196,0,tcp,Upgrade the Linux kernel to a fixed version.,2026-05-13,2026-06-17
+150137,Palo Alto PAN-OS GlobalProtect Command Injection,Critical,10.0,CVE-2024-3400,SRV-DB-01,10.99.15.131,443,tcp,Upgrade PAN-OS to a fixed version per vendor advisory.,2026-02-21,2026-04-02
+150685,Remote Desktop Services RCE (BlueKeep),Critical,9.8,CVE-2019-0708,SRV-WEB-01,10.99.38.73,3389,tcp,Apply the May 2019 Microsoft security update.,2026-09-29,2026-10-16
+150411,Cisco IOS XE Web UI Privilege Escalation,Critical,10.0,CVE-2023-20198,SRV-APP-07,10.99.3.9,443,tcp,Disable the HTTP server feature and upgrade IOS XE.,2026-02-23,2026-03-22
+153425,SSL/TLS Diffie-Hellman Weak Modulus (Logjam),Low,3.7,CVE-2015-4000,WKS-HR-02,10.99.22.28,443,tcp,Use DH groups of 2048 bits or more.,2026-10-02,2026-10-02
+150548,Progress MOVEit Transfer SQL Injection,CRITICAL,9.8,CVE-2023-34362,SRV-WEB-02,10.99.1.196,443,tcp,Upgrade MOVEit Transfer to a patched release.,2026-08-09,2026-08-20
+150685,Remote Desktop Services RCE (BlueKeep),Critical,9.8,CVE-2019-0708,WKS-FIN-01,10.99.3.188,3389,tcp,Apply the May 2019 Microsoft security update.,2026-09-21,2026-09-27
+151644,Windows Print Spooler RCE (PrintNightmare),High,8.8,CVE-2021-34527,SRV-WEB-04,10.99.28.89,445,tcp,Apply the July 2021 update and disable Print Spooler where not needed.,2026-08-23,2026-09-20
+153151,SSL Certificate Cannot Be Trusted,Medium,6.5,,WKS-HR-04,10.99.7.93,443,tcp,Replace the certificate with one from a trusted CA.,2026-03-04,2026-04-07
+152603,OpenSSL Heartbeat Information Disclosure (Heartbleed),HIGH,7.5,CVE-2014-0160,SRV-APP-04,10.99.7.175,443,tcp,Upgrade OpenSSL to 1.0.1g or later.,2026-08-15,2026-09-06
+151096,Microsoft Outlook Elevation of Privilege,Critical,9.8,CVE-2023-23397,WKS-HR-03,10.99.6.99,445,tcp,Apply the March 2023 Office security update.,2026-09-20,2026-10-21
+151644,Windows Print Spooler RCE (PrintNightmare),High,8.8,CVE-2021-34527,SRV-DB-02,10.99.39.8,445,tcp,Apply the July 2021 update and disable Print Spooler where not needed.,2026-10-12,2026-10-12
+151233,HTTP Protocol Stack RCE (HTTP.sys),Critical,9.8,CVE-2022-21907,SRV-DB-02,10.99.39.8,80,tcp,Apply the January 2022 Microsoft security update.,2026-04-22,2026-05-19
+151644,Windows Print Spooler RCE (PrintNightmare),High,8.8,CVE-2021-34527,WKS-FIN-01,10.99.3.188,445,tcp,Apply the July 2021 update and disable Print Spooler where not needed.,2026-08-07,2026-09-10
+153151,SSL Certificate Cannot Be Trusted,Medium,6.5,,SRV-APP-04,10.99.7.175,443,tcp,Replace the certificate with one from a trusted CA.,2026-10-06,2026-10-17
+151233,HTTP Protocol Stack RCE (HTTP.sys),Critical,9.8,CVE-2022-21907,SRV-WEB-03,10.99.11.180,80,tcp,Apply the January 2022 Microsoft security update.,2026-01-21,2026-02-04
+152466,HTTP/2 Rapid Reset Denial of Service,High,7.5,CVE-2023-44487,SRV-DB-02,10.99.39.8,443,tcp,Apply vendor patches for HTTP/2 implementations.,2026-08-12,2026-08-31
+151370,Windows TCP/IP IPv6 RCE,Critical,9.8,CVE-2024-38063,SRV-WEB-05,10.99.18.41,0,tcp,Apply the August 2024 Microsoft security update.,2026-01-19,2026-01-26
+152877,SSL Medium Strength Cipher Suites Supported (SWEET32),High,7.5,CVE-2016-2183,SRV-WEB-01,10.99.38.73,443,tcp,Disable 64-bit block ciphers such as 3DES.,2026-07-18,2026-07-29
+153288,SMB Signing not required,Medium,5.3,,SRV-DB-03,10.99.36.52,445,tcp,Enforce SMB message signing via Group Policy.,2026-07-18,2026-08-04
+152877,SSL Medium Strength Cipher Suites Supported (SWEET32),High,7.5,CVE-2016-2183,SRV-APP-08,10.99.6.57,443,tcp,Disable 64-bit block ciphers such as 3DES.,2026-02-26,2026-03-20
+153288,SMB Signing not required,Medium,5.3,,SRV-WEB-05,10.99.18.41,445,tcp,Enforce SMB message signing via Group Policy.,2026-10-03,2026-10-03
+150822,Microsoft Exchange Server SSRF (ProxyLogon),Critical,9.8,CVE-2021-26855,SRV-WEB-03,10.99.11.180,443,tcp,Apply the March 2021 Exchange security update.,2026-07-29,2026-08-01
+151918,Microsoft MSDT RCE (Follina),High,7.8,CVE-2022-30190,WKS-FIN-02,10.99.30.139,445,tcp,Apply the June 2022 Microsoft security update.,2026-10-03,2026-11-07
+11936,OS Identification,Info,,,WKS-HR-02,10.99.22.28,0,tcp,n/a,2026-10-05,2026-10-20
+151644,Windows Print Spooler RCE (PrintNightmare),High,8.8,CVE-2021-34527,SRV-APP-06,10.99.38.110,445,tcp,Apply the July 2021 update and disable Print Spooler where not needed.,2026-01-06,2026-01-30
+153562,SSLv3 Padding Oracle (POODLE),Low,3.4,CVE-2014-3566,WKS-FIN-01,10.99.3.188,443,tcp,Disable SSLv3.,2026-08-08,2026-08-24
+11936,OS Identification,Info,,,SRV-APP-08,10.99.6.57,0,tcp,n/a,2026-09-22,2026-10-23
+10287,Traceroute Information,Info,,,SRV-WEB-02,10.99.1.196,0,tcp,n/a,2026-03-29,2026-04-21
+152877,SSL Medium Strength Cipher Suites Supported (SWEET32),High,7.5,CVE-2016-2183,SRV-DB-02,10.99.39.8,443,tcp,Disable 64-bit block ciphers such as 3DES.,2026-10-29,2026-11-21
+153014,SSH Terrapin Prefix Truncation Weakness,Medium,5.9,CVE-2023-48795,SRV-DB-02,10.99.39.8,22,tcp,Upgrade SSH and disable affected cipher modes.,2026-03-10,2026-04-19
+151918,Microsoft MSDT RCE (Follina),high,7.8,CVE-2022-30190,WKS-FIN-03,10.99.8.238,445,tcp,Apply the June 2022 Microsoft security update.,2026-07-03,2026-07-22
+150685,Remote Desktop Services RCE (BlueKeep),Critical,9.8,CVE-2019-0708,SRV-DB-01,10.99.15.131,3389,tcp,Apply the May 2019 Microsoft security update.,2026-08-19,2026-09-23
+151507,Fortinet FortiOS SSL VPN Out-of-Bounds Write,Critical,9.8,CVE-2024-21762,SRV-APP-07,10.99.3.9,443,tcp,Upgrade FortiOS to a fixed version.,2026-05-17,2026-06-07
+153151,SSL Certificate Cannot Be Trusted,Medium,6.5,,WKS-HR-06,10.99.17.208,443,tcp,Replace the certificate with one from a trusted CA.,2026-10-11,2026-11-18
+151507,Fortinet FortiOS SSL VPN Out-of-Bounds Write,CRITICAL,9.8,CVE-2024-21762,SRV-DB-03,10.99.36.52,443,tcp,Upgrade FortiOS to a fixed version.,2026-08-25,2026-09-11
+153288,SMB Signing not required,Medium,5.3,,SRV-APP-02,10.99.18.64,445,tcp,Enforce SMB message signing via Group Policy.,2026-01-20,2026-02-04
+151781,OpenSSH Signal Handler Race Condition (regreSSHion),High,8.1,CVE-2024-6387,SRV-WEB-01,10.99.38.73,22,tcp,Upgrade OpenSSH to 9.8p1 or later.,2026-06-23,2026-07-27
+150959,Atlassian Confluence OGNL Injection,crit,9.8,CVE-2022-26134,SRV-APP-03,10.99.15.37,8090,tcp,Upgrade Confluence to a fixed version.,2026-03-06,2026-04-10
+150822,Microsoft Exchange Server SSRF (ProxyLogon),Critical,9.8,CVE-2021-26855,SRV-DB-03,10.99.36.52,443,tcp,Apply the March 2021 Exchange security update.,2026-08-25,2026-09-14
+150548,Progress MOVEit Transfer SQL Injection,Critical,9.8,CVE-2023-34362,SRV-APP-03,10.99.15.37,443,tcp,Upgrade MOVEit Transfer to a patched release.,2026-03-23,2026-04-06
+153425,SSL/TLS Diffie-Hellman Weak Modulus (Logjam),Low,3.7,CVE-2015-4000,WKS-FIN-02,10.99.30.139,443,tcp,Use DH groups of 2048 bits or more.,2026-04-01,2026-04-06
+150411,Cisco IOS XE Web UI Privilege Escalation,Critical,10.0,CVE-2023-20198,SRV-APP-08,10.99.6.57,443,tcp,Disable the HTTP server feature and upgrade IOS XE.,2026-04-13,2026-05-03
+150137,Palo Alto PAN-OS GlobalProtect Command Injection,Critical,10.0,CVE-2024-3400,SRV-APP-01,10.99.8.8,443,tcp,Upgrade PAN-OS to a fixed version per vendor advisory.,2026-05-10,2026-06-09
+152877,SSL Medium Strength Cipher Suites Supported (SWEET32),High,7.5,CVE-2016-2183,WKS-HR-01,10.99.14.247,443,tcp,Disable 64-bit block ciphers such as 3DES.,2026-07-16,2026-08-10
+152329,Polkit pkexec Local Privilege Escalation (PwnKit),High,7.8,CVE-2021-4034,SRV-APP-03,10.99.15.37,0,tcp,Update the polkit package.,2026-04-24,2026-05-26
+150959,Atlassian Confluence OGNL Injection,crit,9.8,CVE-2022-26134,SRV-APP-05,10.99.35.24,8090,tcp,Upgrade Confluence to a fixed version.,2026-03-10,2026-04-09
+150959,Atlassian Confluence OGNL Injection,Critical,9.8,CVE-2022-26134,SRV-WEB-04,10.99.28.89,8090,tcp,Upgrade Confluence to a fixed version.,2026-05-27,2026-06-27
+150000,Apache Log4j < 2.15.0 Remote Code Execution (Log4Shell),CRITICAL,10.0,CVE-2021-44228,SRV-WEB-05,10.99.18.41,8080,tcp,Upgrade Apache Log4j to 2.17.1 or later.,2026-03-03,2026-03-07
+150959,Atlassian Confluence OGNL Injection,Critical,9.8,CVE-2022-26134,SRV-DB-05,10.99.15.116,8090,tcp,Upgrade Confluence to a fixed version.,2026-03-21,2026-03-21
+151507,Fortinet FortiOS SSL VPN Out-of-Bounds Write,Critical,9.8,CVE-2024-21762,SRV-APP-02,10.99.18.64,443,tcp,Upgrade FortiOS to a fixed version.,2026-04-29,2026-05-03
+153562,SSLv3 Padding Oracle (POODLE),Low,3.4,CVE-2014-3566,WKS-FIN-05,10.99.36.77,443,tcp,Disable SSLv3.,2026-08-28,2026-09-06
+22964,Service Detection,Info,,,SRV-APP-03,10.99.15.37,443,tcp,n/a,2026-07-19,2026-08-26
+150274,Netlogon Elevation of Privilege (Zerologon),Critical,10.0,CVE-2020-1472,SRV-WEB-04,10.99.28.89,445,tcp,Apply the August 2020 Microsoft security update.,2026-04-10,2026-04-14
+151781,OpenSSH Signal Handler Race Condition (regreSSHion),High,8.1,CVE-2024-6387,SRV-DB-02,10.99.39.8,22,tcp,Upgrade OpenSSH to 9.8p1 or later.,2026-03-26,2026-04-24
+152877,SSL Medium Strength Cipher Suites Supported (SWEET32),high,7.5,CVE-2016-2183,WKS-FIN-06,10.99.40.228,443,tcp,Disable 64-bit block ciphers such as 3DES.,2026-02-27,2026-03-07
+150411,Cisco IOS XE Web UI Privilege Escalation,Critical,10.0,CVE-2023-20198,SRV-DB-01,10.99.15.131,443,tcp,Disable the HTTP server feature and upgrade IOS XE.,2026-02-28,2026-04-04
+151370,Windows TCP/IP IPv6 RCE,Critical,9.8,CVE-2024-38063,SRV-APP-03,10.99.15.37,0,tcp,Apply the August 2024 Microsoft security update.,2026-01-15,2026-02-21
+153562,SSLv3 Padding Oracle (POODLE),Low,3.4,CVE-2014-3566,SRV-APP-07,10.99.3.9,443,tcp,Disable SSLv3.,2026-01-15,2026-02-23
+152877,SSL Medium Strength Cipher Suites Supported (SWEET32),High,7.5,CVE-2016-2183,SRV-DB-05,10.99.15.116,443,tcp,Disable 64-bit block ciphers such as 3DES.,2026-07-15,2026-08-12
+152055,RARLAB WinRAR < 6.23 Code Execution,High,7.8,CVE-2023-38831,WKS-FIN-03,10.99.8.238,0,tcp,Upgrade WinRAR to 6.23 or later.,2026-02-28,2026-03-27
+150411,Cisco IOS XE Web UI Privilege Escalation,Critical,10.0,CVE-2023-20198,SRV-WEB-03,10.99.11.180,443,tcp,Disable the HTTP server feature and upgrade IOS XE.,2026-01-11,2026-02-16
+150548,Progress MOVEit Transfer SQL Injection,Critical,9.8,CVE-2023-34362,SRV-APP-05,10.99.35.24,443,tcp,Upgrade MOVEit Transfer to a patched release.,2026-10-20,2026-11-08
+152329,Polkit pkexec Local Privilege Escalation (PwnKit),High,7.8,CVE-2021-4034,SRV-APP-07,10.99.3.9,0,tcp,Update the polkit package.,2026-03-13,2026-04-18
+151644,Windows Print Spooler RCE (PrintNightmare),High,8.8,CVE-2021-34527,SRV-APP-03,10.99.15.37,445,tcp,Apply the July 2021 update and disable Print Spooler where not needed.,2026-09-13,2026-09-17
+151644,Windows Print Spooler RCE (PrintNightmare),HIGH,8.8,CVE-2021-34527,SRV-APP-04,10.99.7.175,445,tcp,Apply the July 2021 update and disable Print Spooler where not needed.,2026-10-27,2026-11-08
+151096,Microsoft Outlook Elevation of Privilege,Critical,9.8,CVE-2023-23397,WKS-FIN-05,10.99.36.77,445,tcp,Apply the March 2023 Office security update.,2026-04-06,2026-05-13
+153151,SSL Certificate Cannot Be Trusted,Medium,6.5,,WKS-FIN-01,10.99.3.188,443,tcp,Replace the certificate with one from a trusted CA.,2026-04-17,2026-05-06
+10863,SSL Certificate Information,Info,,,WKS-FIN-06,10.99.40.228,443,tcp,n/a,2026-04-27,2026-05-17
+19506,Nessus Scan Information,Info,,,SRV-APP-03,10.99.15.37,0,tcp,n/a,2026-03-02,2026-03-11
+152877,SSL Medium Strength Cipher Suites Supported (SWEET32),HIGH,7.5,CVE-2016-2183,SRV-APP-01,10.99.8.8,443,tcp,Disable 64-bit block ciphers such as 3DES.,2026-04-13,2026-05-08
+151918,Microsoft MSDT RCE (Follina),High,7.8,CVE-2022-30190,WKS-FIN-01,10.99.3.188,445,tcp,Apply the June 2022 Microsoft security update.,2026-09-20,2026-10-17
+152603,OpenSSL Heartbeat Information Disclosure (Heartbleed),High,7.5,CVE-2014-0160,SRV-DB-02,10.99.39.8,443,tcp,Upgrade OpenSSL to 1.0.1g or later.,2026-04-22,2026-05-13
+153151,SSL Certificate Cannot Be Trusted,Medium,6.5,,SRV-APP-01,10.99.8.8,443,tcp,Replace the certificate with one from a trusted CA.,2026-05-19,2026-06-20
+150822,Microsoft Exchange Server SSRF (ProxyLogon),Critical,9.8,CVE-2021-26855,SRV-APP-08,10.99.6.57,443,tcp,Apply the March 2021 Exchange security update.,2026-04-12,2026-05-16
+11936,OS Identification,Info,,,WKS-HR-03,10.99.6.99,0,tcp,n/a,2026-08-09,2026-09-16
+150548,Progress MOVEit Transfer SQL Injection,Critical,9.8,CVE-2023-34362,SRV-DB-01,10.99.15.131,443,tcp,Upgrade MOVEit Transfer to a patched release.,2026-07-02,2026-07-06
+150822,Microsoft Exchange Server SSRF (ProxyLogon),crit,9.8,CVE-2021-26855,SRV-APP-05,10.99.35.24,443,tcp,Apply the March 2021 Exchange security update.,2026-06-05,2026-06-18
+151644,Windows Print Spooler RCE (PrintNightmare),High,8.8,CVE-2021-34527,SRV-APP-01,10.99.8.8,445,tcp,Apply the July 2021 update and disable Print Spooler where not needed.,2026-10-20,2026-10-21
+151370,Windows TCP/IP IPv6 RCE,CRITICAL,9.8,CVE-2024-38063,WKS-HR-06,10.99.17.208,0,tcp,Apply the August 2024 Microsoft security update.,2026-02-03,2026-02-06
+150959,Atlassian Confluence OGNL Injection,Critical,9.8,CVE-2022-26134,SRV-WEB-03,10.99.11.180,8090,tcp,Upgrade Confluence to a fixed version.,2026-05-24,2026-06-20
+153014,SSH Terrapin Prefix Truncation Weakness,Medium,5.9,CVE-2023-48795,SRV-DB-05,10.99.15.116,22,tcp,Upgrade SSH and disable affected cipher modes.,2026-06-05,2026-07-10
+153288,SMB Signing not required,Medium,5.3,,SRV-APP-03,10.99.15.37,445,tcp,Enforce SMB message signing via Group Policy.,2026-05-06,2026-05-16
+152603,OpenSSL Heartbeat Information Disclosure (Heartbleed),High,7.5,CVE-2014-0160,SRV-WEB-04,10.99.28.89,443,tcp,Upgrade OpenSSL to 1.0.1g or later.,2026-08-09,2026-08-22
+152877,SSL Medium Strength Cipher Suites Supported (SWEET32),High,7.5,CVE-2016-2183,WKS-FIN-02,10.99.30.139,443,tcp,Disable 64-bit block ciphers such as 3DES.,2026-05-12,2026-05-29
+152877,SSL Medium Strength Cipher Suites Supported (SWEET32),High,7.5,CVE-2016-2183,SRV-APP-07,10.99.3.9,443,tcp,Disable 64-bit block ciphers such as 3DES.,2026-06-14,2026-06-29
+150411,Cisco IOS XE Web UI Privilege Escalation,Critical,10.0,CVE-2023-20198,SRV-WEB-02,10.99.1.196,443,tcp,Disable the HTTP server feature and upgrade IOS XE.,2026-05-11,2026-05-25
+153425,SSL/TLS Diffie-Hellman Weak Modulus (Logjam),Low,3.7,CVE-2015-4000,SRV-APP-06,10.99.38.110,443,tcp,Use DH groups of 2048 bits or more.,2026-03-01,2026-03-25
+150685,Remote Desktop Services RCE (BlueKeep),Critical,9.8,CVE-2019-0708,SRV-APP-08,10.99.6.57,3389,tcp,Apply the May 2019 Microsoft security update.,2026-09-27,2026-10-26
+150411,Cisco IOS XE Web UI Privilege Escalation,Critical,10.0,CVE-2023-20198,SRV-DB-05,10.99.15.116,443,tcp,Disable the HTTP server feature and upgrade IOS XE.,2026-10-23,2026-11-07
+150959,Atlassian Confluence OGNL Injection,CRITICAL,9.8,CVE-2022-26134,SRV-WEB-05,10.99.18.41,8090,tcp,Upgrade Confluence to a fixed version.,2026-04-27,2026-04-27
+151507,Fortinet FortiOS SSL VPN Out-of-Bounds Write,Critical,9.8,CVE-2024-21762,SRV-APP-04,10.99.7.175,443,tcp,Upgrade FortiOS to a fixed version.,2026-06-11,2026-06-26
+152329,Polkit pkexec Local Privilege Escalation (PwnKit),High,7.8,CVE-2021-4034,SRV-DB-04,10.99.35.109,0,tcp,Update the polkit package.,2026-08-12,2026-09-04
+152055,RARLAB WinRAR < 6.23 Code Execution,High,7.8,CVE-2023-38831,WKS-FIN-01,10.99.3.188,0,tcp,Upgrade WinRAR to 6.23 or later.,2026-08-31,2026-09-27
+153014,SSH Terrapin Prefix Truncation Weakness,Medium,5.9,CVE-2023-48795,SRV-WEB-01,10.99.38.73,22,tcp,Upgrade SSH and disable affected cipher modes.,2026-10-16,2026-11-16
+150685,Remote Desktop Services RCE (BlueKeep),Critical,9.8,CVE-2019-0708,SRV-DB-03,10.99.36.52,3389,tcp,Apply the May 2019 Microsoft security update.,2026-01-31,2026-02-16
+153014,SSH Terrapin Prefix Truncation Weakness,Medium,5.9,CVE-2023-48795,SRV-APP-01,10.99.8.8,22,tcp,Upgrade SSH and disable affected cipher modes.,2026-10-05,2026-10-13
+19506,Nessus Scan Information,Info,,,WKS-FIN-04,10.99.25.22,0,tcp,n/a,2026-07-18,2026-08-04
+153562,SSLv3 Padding Oracle (POODLE),Low,3.4,CVE-2014-3566,SRV-WEB-01,10.99.38.73,443,tcp,Disable SSLv3.,2026-05-26,2026-05-28
+153014,SSH Terrapin Prefix Truncation Weakness,Medium,5.9,CVE-2023-48795,SRV-APP-03,10.99.15.37,22,tcp,Upgrade SSH and disable affected cipher modes.,2026-02-04,2026-02-18
+152192,Linux Kernel Dirty Pipe Privilege Escalation,High,7.8,CVE-2022-0847,SRV-WEB-04,10.99.28.89,0,tcp,Upgrade the Linux kernel to a fixed version.,2026-03-26,2026-03-29
+22964,Service Detection,Info,,,SRV-APP-06,10.99.38.110,443,tcp,n/a,2026-07-18,2026-08-04
+150959,Atlassian Confluence OGNL Injection,Critical,9.8,CVE-2022-26134,SRV-APP-02,10.99.18.64,8090,tcp,Upgrade Confluence to a fixed version.,2026-10-22,2026-10-27
+153288,SMB Signing not required,Medium,5.3,,SRV-DB-01,10.99.15.131,445,tcp,Enforce SMB message signing via Group Policy.,2026-05-11,2026-06-20
+153288,SMB Signing not required,Medium,5.3,,WKS-FIN-03,10.99.8.238,445,tcp,Enforce SMB message signing via Group Policy.,2026-05-05,2026-05-24
+151233,HTTP Protocol Stack RCE (HTTP.sys),Critical,9.8,CVE-2022-21907,SRV-APP-03,10.99.15.37,80,tcp,Apply the January 2022 Microsoft security update.,2026-04-28,2026-05-23
+152877,SSL Medium Strength Cipher Suites Supported (SWEET32),High,7.5,CVE-2016-2183,SRV-APP-05,10.99.35.24,443,tcp,Disable 64-bit block ciphers such as 3DES.,2026-09-05,2026-10-10
+150274,Netlogon Elevation of Privilege (Zerologon),Critical,10.0,CVE-2020-1472,SRV-APP-07,10.99.3.9,445,tcp,Apply the August 2020 Microsoft security update.,2026-05-08,2026-06-03
+150822,Microsoft Exchange Server SSRF (ProxyLogon),crit,9.8,CVE-2021-26855,SRV-APP-05,10.99.35.24,443,tcp,Apply the March 2021 Exchange security update.,2026-06-05,2026-06-18
+150137,Palo Alto PAN-OS GlobalProtect Command Injection,Critical,10.0,CVE-2024-3400,SRV-APP-04,10.99.7.175,443,tcp,Upgrade PAN-OS to a fixed version per vendor advisory.,2026-10-08,2026-10-08
+152466,HTTP/2 Rapid Reset Denial of Service,High,7.5,CVE-2023-44487,SRV-APP-03,10.99.15.37,443,tcp,Apply vendor patches for HTTP/2 implementations.,2026-05-09,2026-05-15
+150274,Netlogon Elevation of Privilege (Zerologon),Critical,10.0,CVE-2020-1472,SRV-WEB-05,10.99.18.41,445,tcp,Apply the August 2020 Microsoft security update.,2026-03-26,2026-03-26
+151370,Windows TCP/IP IPv6 RCE,Critical,9.8,CVE-2024-38063,SRV-DB-01,10.99.15.131,0,tcp,Apply the August 2024 Microsoft security update.,2026-06-17,2026-07-21
+152055,RARLAB WinRAR < 6.23 Code Execution,High,7.8,CVE-2023-38831,WKS-FIN-04,10.99.25.22,0,tcp,Upgrade WinRAR to 6.23 or later.,2026-04-28,2026-05-10
+153425,SSL/TLS Diffie-Hellman Weak Modulus (Logjam),Low,3.7,CVE-2015-4000,WKS-FIN-02,10.99.30.139,443,tcp,Use DH groups of 2048 bits or more.,2026-04-01,2026-04-06
+151644,Windows Print Spooler RCE (PrintNightmare),High,8.8,CVE-2021-34527,SRV-APP-02,10.99.18.64,445,tcp,Apply the July 2021 update and disable Print Spooler where not needed.,2026-06-27,2026-07-03
+10287,Traceroute Information,Info,,,SRV-APP-05,10.99.35.24,0,tcp,n/a,2026-03-17,2026-04-01
+150822,Microsoft Exchange Server SSRF (ProxyLogon),Critical,9.8,CVE-2021-26855,SRV-APP-07,10.99.3.9,443,tcp,Apply the March 2021 Exchange security update.,2026-09-09,2026-09-26
+153288,SMB Signing not required,Medium,5.3,,WKS-FIN-05,10.99.36.77,445,tcp,Enforce SMB message signing via Group Policy.,2026-02-28,2026-03-27
+151370,Windows TCP/IP IPv6 RCE,CRITICAL,9.8,CVE-2024-38063,SRV-DB-05,10.99.15.116,0,tcp,Apply the August 2024 Microsoft security update.,2026-07-31,2026-08-10
+10287,Traceroute Information,Info,,,WKS-FIN-04,10.99.25.22,0,tcp,n/a,2026-10-27,2026-11-08
+151781,OpenSSH Signal Handler Race Condition (regreSSHion),High,8.1,CVE-2024-6387,SRV-WEB-02,10.99.1.196,22,tcp,Upgrade OpenSSH to 9.8p1 or later.,2026-02-05,2026-02-18
+152877,SSL Medium Strength Cipher Suites Supported (SWEET32),High,7.5,CVE-2016-2183,SRV-APP-03,10.99.15.37,443,tcp,Disable 64-bit block ciphers such as 3DES.,2026-06-23,2026-08-01
+151370,Windows TCP/IP IPv6 RCE,Critical,9.8,CVE-2024-38063,WKS-HR-02,10.99.22.28,0,tcp,Apply the August 2024 Microsoft security update.,2026-09-12,2026-09-13
+153562,SSLv3 Padding Oracle (POODLE),Low,3.4,CVE-2014-3566,SRV-APP-04,10.99.7.175,443,tcp,Disable SSLv3.,2026-04-14,2026-05-02
+152603,OpenSSL Heartbeat Information Disclosure (Heartbleed),High,7.5,CVE-2014-0160,SRV-APP-02,10.99.18.64,443,tcp,Upgrade OpenSSL to 1.0.1g or later.,2026-02-15,2026-03-13
+151370,Windows TCP/IP IPv6 RCE,Critical,9.8,CVE-2024-38063,SRV-APP-01,10.99.8.8,0,tcp,Apply the August 2024 Microsoft security update.,2026-03-12,2026-04-21
+151096,Microsoft Outlook Elevation of Privilege,Critical,9.8,CVE-2023-23397,WKS-FIN-01,10.99.3.188,445,tcp,Apply the March 2023 Office security update.,2026-06-28,2026-07-05
+152740,Apache HTTP Server 2.4.49 Path Traversal,High,7.5,CVE-2021-41773,SRV-WEB-01,10.99.38.73,80,tcp,Upgrade Apache HTTP Server to 2.4.51 or later.,2026-10-26,2026-11-07
+19506,Nessus Scan Information,Info,,,WKS-FIN-03,10.99.8.238,0,tcp,n/a,2026-05-02,2026-05-04
+152740,Apache HTTP Server 2.4.49 Path Traversal,High,7.5,CVE-2021-41773,SRV-APP-03,10.99.15.37,80,tcp,Upgrade Apache HTTP Server to 2.4.51 or later.,2026-08-12,2026-08-20
+152192,Linux Kernel Dirty Pipe Privilege Escalation,High,7.8,CVE-2022-0847,SRV-APP-01,10.99.8.8,0,tcp,Upgrade the Linux kernel to a fixed version.,2026-10-07,2026-10-19
+153562,SSLv3 Padding Oracle (POODLE),Low,3.4,CVE-2014-3566,WKS-HR-04,10.99.7.93,443,tcp,Disable SSLv3.,2026-10-15,2026-11-03
+150274,Netlogon Elevation of Privilege (Zerologon),Critical,10.0,CVE-2020-1472,SRV-WEB-02,10.99.1.196,445,tcp,Apply the August 2020 Microsoft security update.,2026-05-31,2026-06-15
+151233,HTTP Protocol Stack RCE (HTTP.sys),Critical,9.8,CVE-2022-21907,SRV-WEB-04,10.99.28.89,80,tcp,Apply the January 2022 Microsoft security update.,2026-08-02,2026-08-22
+150548,Progress MOVEit Transfer SQL Injection,CRITICAL,9.8,CVE-2023-34362,SRV-WEB-05,10.99.18.41,443,tcp,Upgrade MOVEit Transfer to a patched release.,2026-08-13,2026-08-21
+150137,Palo Alto PAN-OS GlobalProtect Command Injection,Critical,10.0,CVE-2024-3400,SRV-APP-03,10.99.15.37,443,tcp,Upgrade PAN-OS to a fixed version per vendor advisory.,2026-06-23,2026-06-27
+153562,SSLv3 Padding Oracle (POODLE),Low,3.4,CVE-2014-3566,SRV-DB-02,10.99.39.8,443,tcp,Disable SSLv3.,2026-09-21,2026-10-29
+151507,Fortinet FortiOS SSL VPN Out-of-Bounds Write,Critical,9.8,CVE-2024-21762,SRV-WEB-04,10.99.28.89,443,tcp,Upgrade FortiOS to a fixed version.,2026-08-10,2026-09-14
+150000,Apache Log4j < 2.15.0 Remote Code Execution (Log4Shell),CRITICAL,10.0,CVE-2021-44228,SRV-WEB-05,10.99.18.41,8080,tcp,Upgrade Apache Log4j to 2.17.1 or later.,2026-03-03,2026-03-07
+151233,HTTP Protocol Stack RCE (HTTP.sys),Critical,9.8,CVE-2022-21907,SRV-APP-02,10.99.18.64,80,tcp,Apply the January 2022 Microsoft security update.,2026-07-10,2026-07-12
+152877,SSL Medium Strength Cipher Suites Supported (SWEET32),High,7.5,CVE-2016-2183,SRV-DB-03,10.99.36.52,443,tcp,Disable 64-bit block ciphers such as 3DES.,2026-03-09,2026-03-28
+150685,Remote Desktop Services RCE (BlueKeep),Critical,9.8,CVE-2019-0708,SRV-APP-01,10.99.8.8,3389,tcp,Apply the May 2019 Microsoft security update.,2026-06-24,2026-07-20
+150274,Netlogon Elevation of Privilege (Zerologon),Critical,10.0,CVE-2020-1472,SRV-WEB-05,10.99.18.41,445,tcp,Apply the August 2020 Microsoft security update.,2026-03-26,2026-03-26
+151781,OpenSSH Signal Handler Race Condition (regreSSHion),High,8.1,CVE-2024-6387,SRV-DB-02,10.99.39.8,22,tcp,Upgrade OpenSSH to 9.8p1 or later.,2026-03-26,2026-04-24
+152740,Apache HTTP Server 2.4.49 Path Traversal,High,7.5,CVE-2021-41773,SRV-WEB-03,10.99.11.180,80,tcp,Upgrade Apache HTTP Server to 2.4.51 or later.,2026-05-07,2026-05-24
+153288,SMB Signing not required,Medium,5.3,,SRV-APP-08,10.99.6.57,445,tcp,Enforce SMB message signing via Group Policy.,2026-08-30,2026-10-05
+152192,Linux Kernel Dirty Pipe Privilege Escalation,High,7.8,CVE-2022-0847,SRV-DB-02,10.99.39.8,0,tcp,Upgrade the Linux kernel to a fixed version.,2026-06-25,2026-06-30
+153014,SSH Terrapin Prefix Truncation Weakness,Medium,5.9,CVE-2023-48795,SRV-WEB-02,10.99.1.196,22,tcp,Upgrade SSH and disable affected cipher modes.,2026-05-16,2026-06-08
+151781,OpenSSH Signal Handler Race Condition (regreSSHion),High,8.1,CVE-2024-6387,SRV-DB-04,10.99.35.109,22,tcp,Upgrade OpenSSH to 9.8p1 or later.,2026-08-03,2026-09-01
+151233,HTTP Protocol Stack RCE (HTTP.sys),Critical,9.8,CVE-2022-21907,SRV-DB-04,10.99.35.109,80,tcp,Apply the January 2022 Microsoft security update.,2026-03-26,2026-04-23
+153425,SSL/TLS Diffie-Hellman Weak Modulus (Logjam),Low,3.7,CVE-2015-4000,SRV-APP-08,10.99.6.57,443,tcp,Use DH groups of 2048 bits or more.,2026-04-16,2026-04-25
+152603,OpenSSL Heartbeat Information Disclosure (Heartbleed),High,7.5,CVE-2014-0160,SRV-DB-01,10.99.15.131,443,tcp,Upgrade OpenSSL to 1.0.1g or later.,2026-05-26,2026-06-30
+153288,SMB Signing not required,Medium,5.3,,SRV-DB-05,10.99.15.116,445,tcp,Enforce SMB message signing via Group Policy.,2026-10-31,2026-11-01
+152329,Polkit pkexec Local Privilege Escalation (PwnKit),High,7.8,CVE-2021-4034,SRV-APP-02,10.99.18.64,0,tcp,Update the polkit package.,2026-05-12,2026-05-19
+152055,RARLAB WinRAR < 6.23 Code Execution,High,7.8,CVE-2023-38831,WKS-HR-01,10.99.14.247,0,tcp,Upgrade WinRAR to 6.23 or later.,2026-05-09,2026-06-08
+10287,Traceroute Information,Info,,,WKS-FIN-02,10.99.30.139,0,tcp,n/a,2026-07-29,2026-08-15
+153562,SSLv3 Padding Oracle (POODLE),Low,3.4,CVE-2014-3566,SRV-APP-07,10.99.3.9,443,tcp,Disable SSLv3.,2026-01-15,2026-02-23
+152603,OpenSSL Heartbeat Information Disclosure (Heartbleed),High,7.5,CVE-2014-0160,SRV-WEB-02,10.99.1.196,443,tcp,Upgrade OpenSSL to 1.0.1g or later.,2026-10-20,2026-10-26
+151507,Fortinet FortiOS SSL VPN Out-of-Bounds Write,CRITICAL,9.8,CVE-2024-21762,SRV-DB-03,10.99.36.52,443,tcp,Upgrade FortiOS to a fixed version.,2026-08-25,2026-09-11
+11936,OS Identification,Info,,,WKS-HR-02,10.99.22.28,0,tcp,n/a,2026-10-05,2026-10-20
+11936,OS Identification,Info,,,SRV-DB-04,10.99.35.109,0,tcp,n/a,2026-05-21,2026-05-25
+152603,OpenSSL Heartbeat Information Disclosure (Heartbleed),High,7.5,CVE-2014-0160,SRV-APP-06,10.99.38.110,443,tcp,Upgrade OpenSSL to 1.0.1g or later.,2026-03-04,2026-03-14

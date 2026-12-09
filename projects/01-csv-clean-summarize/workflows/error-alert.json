@@ -1,0 +1,67 @@
+{
+  "name": "Week 2 : Error Alert",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        -240,
+        -48
+      ],
+      "id": "ec8b2e2a-85b8-4f77-9684-ec10b2e0e77f",
+      "name": "Error Trigger"
+    },
+    {
+      "parameters": {
+        "fromEmail": "workflowerror@n8n.com",
+        "toEmail": "me@example.com",
+        "subject": "=n8n failed: {{ $json.workflow.name }}",
+        "html": "=Failed at {{ $json.execution.lastNodeExecuted }}: {{ $json.execution.error.message }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        -16,
+        -48
+      ],
+      "id": "eecfef76-dfd6-4145-b9f3-705552716791",
+      "name": "EmailErrorToMailPit",
+      "webhookId": "6bfdd627-f7e9-4fb4-a0a9-d0743fe754e5",
+      "credentials": {
+        "smtp": {
+          "id": "4RV69bcnVlbTBGpn",
+          "name": "SMTP account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Error Trigger": {
+      "main": [
+        [
+          {
+            "node": "EmailErrorToMailPit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "89e16973-6db7-4866-a523-2847981c1c01",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "46cb5f5af39929c1066e56ab86b0d9bcffc183ba8923e4793a31f3ee204b92b6"
+  },
+  "nodeGroups": [],
+  "id": "b7LDRpJtzAKi1wcq",
+  "tags": []
+}
