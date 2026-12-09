@@ -1,0 +1,151 @@
+N8N Code node patterns
+
+Each pattern is shown in both JavaScript and Python. All examples assume "Run Once for All Items" mode unless noted otherwise.
+
+Add a field to every item
+The most basic pattern. Retrieve all items, add a new field to each, and return them.
+
+JavaScript:
+
+const items = $input.all();
+for (const item of items) {
+  item.json.processed = true;
+}
+return items;
+Python:
+
+items = _input.all()
+for item in items:
+    item.json.processed = True
+return items
+Use this for flagging items, adding timestamps, or injecting calculated values.
+
+Modify an existing field
+Read existing fields, calculate a new value, and store it back.
+
+JavaScript:
+
+const items = $input.all();
+for (const item of items) {
+  item.json.total = item.json.price * item.json.quantity;
+}
+return items;
+Python:
+
+items = _input.all()
+for item in items:
+    item.json.total = item.json.price * item.json.quantity
+return items
+Rename a field
+Copy the value to a new key and delete the old one.
+
+JavaScript:
+
+const items = $input.all();
+for (const item of items) {
+  item.json.fullName = item.json.name;
+  delete item.json.name;
+}
+return items;
+Python:
+
+items = _input.all()
+for item in items:
+    item.json.fullName = item.json.name
+    del item.json.name
+return items
+This is commonly used when normalizing data from different sources that use different field names for the same concept.
+
+Remove unwanted fields
+Delete fields that aren't needed downstream.
+
+JavaScript:
+
+const items = $input.all();
+for (const item of items) {
+  delete item.json.tempField;
+  delete item.json.internalId;
+}
+return items;
+Python:
+
+items = _input.all()
+for item in items:
+    del item.json.tempField
+    del item.json.internalId
+return items
+Create a new output structure
+Instead of modifying existing items, build a completely new output with only the fields you need.
+
+JavaScript:
+
+const items = $input.all();
+const newItems = items.map(item => ({
+  json: {
+    id: item.json.id,
+    status: 'active',
+  },
+}));
+return newItems;
+Python:
+
+items = _input.all()
+new_items = [
+    {"json": {"id": item.json.id, "status": "active"}}
+    for item in items
+]
+return new_items
+This is useful when reshaping data, selecting specific fields, or preparing a clean output for downstream nodes. Each returned item must still follow the { json: { ... } } structure.
+
+Handle missing or optional fields
+Always guard against fields that might not exist. Accessing a missing field without a fallback throws an error and stops the workflow.
+
+JavaScript:
+
+const items = $input.all();
+for (const item of items) {
+  item.json.total = (item.json.price ?? 0) * (item.json.quantity ?? 0);
+}
+return items;
+Python:
+
+items = _input.all()
+for item in items:
+    price = getattr(item.json, "price", 0) or 0
+    quantity = getattr(item.json, "quantity", 0) or 0
+    item.json.total = price * quantity
+return items
+The ?? operator in JavaScript (nullish coalescing) returns the right side if the left is null or undefined. In Python, use getattr with a default or dictionary .get() depending on how the data is structured.
+
+Preserve binary data
+Items may include both json and binary sections. If you return the original items array, both are preserved automatically. If you build new items manually, binary data must be included explicitly or it will be lost.
+
+JavaScript:
+
+const items = $input.all();
+const newItems = items.map((item, i) => ({
+  json: {
+    fileName: item.json.name,
+    processed: true,
+  },
+  binary: item.binary,
+  pairedItem: i,
+}));
+return newItems;
+Python:
+
+items = _input.all()
+new_items = []
+for i, item in enumerate(items):
+    new_items.append({
+        "json": {"fileName": item.json.name, "processed": True},
+        "binary": item.binary,
+        "pairedItem": i,
+    })
+return new_items
+When to use expressions instead
+Not all logic needs to live inside the Code node. n8n expressions inside node parameters handle many common cases: accessing fields ({{ $json.fieldName }}), simple conditional logic, and working with built-in helpers like $now and $today.
+
+A practical guideline: use expressions when the logic is simple and fits in a single line. Use the Code node when the logic involves loops, multiple steps, conditional branching, or anything that would be hard to read as a one-line expression.
+
+

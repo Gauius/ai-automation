@@ -1,0 +1,5 @@
+VS Code shortcut.
+
+Ctl+shift+v md file preview
+Ctl+w exit the md file
+Ctl+k then v opens preview side by side
