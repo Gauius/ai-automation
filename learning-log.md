@@ -37,5 +37,23 @@
 - Let code decide facts (priority, KEV, counts). Let Claude do the explaining.
 - Agents cost way more than single calls. My two heavy days (7 and 8 Dec) used about 1.2M input tokens each. Model choice matters too: Sonnet cost much more than Haiku for the same tokens.
 
+## Week 4 (10 to 11 Dec): full weekly patch report
+
+**What I built**
+- Added last week's scan to the form and compared both weeks in code: 14 new, 18 fixed, 156 still open.
+- Assigned each finding to a team (by host name for now, a CMDB in real life) and built a to-do list per team.
+- Claude drafts a follow-up email for each team. Claude writes only the opening and closing; the table of hosts, CVEs and deadlines comes from code.
+- Human approval before anything goes to the teams, on by default. Approve sends, Disapprove stops.
+- A weekly report for me: Claude writes the summary, code does all the numbers, and a red warning appears if Claude uses a number that isn't in the data.
+- Retries on every API call and the error workflow hooked up.
+- Recorded a 5-minute demo of all 4 cases: no data, auto-send, disapprove, approve.
+
+**What I learned**
+- Merge (Append) is how you wait for two branches before comparing them.
+- Pinned data is great for saving money while building, but a forgotten pin gave me wrong results (Sort was still holding last week's data).
+- "Send and Wait for Response" continues on Disapprove too. You still need an If node to check the answer.
+- Edit Fields is a good magnifying glass for checking a node's output. Summarize is for counting.
+- Keep the AI to writing and judgment. Anything that has to be exact goes to code.
+
 **Next**
-- Week 4: week-over-week diff, follow-up drafts per owner, human approval step.
+- Weeks 5 and 6: agents and tools.
