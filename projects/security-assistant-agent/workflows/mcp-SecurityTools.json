@@ -1,0 +1,93 @@
+{
+  "name": "mcp-SecurityTools",
+  "nodes": [
+    {
+      "parameters": {
+        "path": "93c12d2d-84b5-446a-bee3-5c01b5f2006a"
+      },
+      "type": "@n8n/n8n-nodes-langchain.mcpTrigger",
+      "typeVersion": 2.1,
+      "position": [
+        -464,
+        -80
+      ],
+      "id": "8d9e1086-fbb7-42bd-af54-eb17a299296f",
+      "name": "MCP Server Trigger",
+      "webhookId": "93c12d2d-84b5-446a-bee3-5c01b5f2006a"
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "iXZk75QJWKKv1301",
+          "mode": "id",
+          "cachedResultUrl": "/workflow/iXZk75QJWKKv1301"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "host": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('host', ``, 'string') }}"
+          },
+          "matchingColumns": [
+            "host"
+          ],
+          "schema": [
+            {
+              "id": "host",
+              "displayName": "host",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "typeVersion": 2.2,
+      "position": [
+        -432,
+        96
+      ],
+      "id": "d94005fb-8c90-413e-acf7-fef4ef438c03",
+      "name": "Call 'tool-OwnerLookup'"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Call 'tool-OwnerLookup'": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP Server Trigger",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "6c2a98ec-ac26-469e-b72c-c92c79718828",
+  "meta": {
+    "instanceId": "46cb5f5af39929c1066e56ab86b0d9bcffc183ba8923e4793a31f3ee204b92b6"
+  },
+  "nodeGroups": [],
+  "id": "L31FJH512xJ39pNF",
+  "tags": [
+    {
+      "updatedAt": "2026-12-03T08:59:59.091Z",
+      "createdAt": "2026-12-03T08:59:59.091Z",
+      "id": "3SYkhIfh6i68yc1M",
+      "name": "portfolio"
+    }
+  ]
+}

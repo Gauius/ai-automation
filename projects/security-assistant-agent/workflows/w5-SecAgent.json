@@ -1,0 +1,57 @@
+{
+  "name": "w5-SecAgent",
+  "model": "anthropic/claude-haiku-5-5",
+  "instructions": "You are a security assistant for a small IT team.\nAnswer briefly and clearly.\nIf you are not sure about a fact, say so. Never invent CVE details.\n\nFor KEV questions, always use the KEV tool. Never answer KEV status from memory.\n\n",
+  "tools": [
+    {
+      "type": "workflow",
+      "workflowId": "Jl9SSBkgstcV11aQ",
+      "workflow": "tool-CheckKEV",
+      "name": "tool-CheckKEV",
+      "description": "Checks if a CVE is on the CISA Known Exploited Vulnerabilities (KEV) list right now. Use this whenever the user asks if a CVE is exploited, on KEV, or urgent. Input: cve, a CVE ID like CVE-2024-3400.",
+      "allOutputs": false
+    }
+  ],
+  "personalisation": {
+    "icon": "bot",
+    "gradient": {
+      "from": "#EE4AA9",
+      "to": "#00AB5C",
+      "angle": 338,
+      "fromStop": 17,
+      "toStop": 97
+    }
+  },
+  "credential": "f0EKnjJtzpnftBc2",
+  "memory": {
+    "enabled": true,
+    "storage": "n8n"
+  },
+  "config": {
+    "promptCaching": {
+      "enabled": true
+    }
+  },
+  "mcpServers": [
+    {
+      "name": "mcp-client",
+      "url": "http://localhost:5678/mcp/93c12d2d-84b5-446a-bee3-5c01b5f2006a",
+      "transport": "streamableHttp",
+      "authentication": "none",
+      "toolPermissions": {
+        "categories": {
+          "read": "always_allow",
+          "write": "require_approval"
+        }
+      },
+      "connectionTimeoutMs": 60000
+    }
+  ],
+  "skills": [],
+  "integrations": [
+    {
+      "type": "n8n_chat",
+      "credentialId": ""
+    }
+  ]
+}

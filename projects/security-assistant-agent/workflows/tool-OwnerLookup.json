@@ -1,0 +1,63 @@
+{
+  "name": "tool-OwnerLookup",
+  "nodes": [
+    {
+      "parameters": {
+        "jsCode": "const inp = $('fromAgent').first().json;\nconst text = String(inp.host || inp.input || JSON.stringify(inp));\nconst m = text.toUpperCase().match(/(SRV-[A-Z]+-\\d+|WKS-\\d+)/);\nif (!m) return [{ json: { error: \"No host received. Send the field 'host', e.g. SRV-WEB-01.\" } }];\nconst host = m[1];\n\nconst owners = [\n  { prefix: \"SRV-WEB\", team: \"Web Platform Team\", email: \"web-team@example.com\" },\n  { prefix: \"SRV-APP\", team: \"Application Support Team\", email: \"app-support@example.com\" },\n  { prefix: \"SRV-DB\",  team: \"Database Team\", email: \"dba-team@example.com\" },\n  { prefix: \"WKS-\",    team: \"End User Computing Team\", email: \"euc-team@example.com\" },\n];\nconst o = owners.find(x => host.startsWith(x.prefix));\nreturn [{ json: o ? { host, found: true, team: o.team, email: o.email } : { host, found: false } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -144,
+        -112
+      ],
+      "id": "4435adc0-38b7-4dce-82ea-ecc82615d669",
+      "name": "ownerList"
+    },
+    {
+      "parameters": {
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "host"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -368,
+        -112
+      ],
+      "id": "27766378-ec1c-43a9-9803-0bdcff5e3c28",
+      "name": "fromAgent"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "fromAgent": {
+      "main": [
+        [
+          {
+            "node": "ownerList",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "b7ef02df-a300-4aee-bbfa-edc691fcc2ad",
+  "meta": {
+    "instanceId": "46cb5f5af39929c1066e56ab86b0d9bcffc183ba8923e4793a31f3ee204b92b6"
+  },
+  "nodeGroups": [],
+  "id": "iXZk75QJWKKv1301",
+  "tags": []
+}
