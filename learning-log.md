@@ -1,35 +1,40 @@
 # Learning Log
 
 ## Week 0 – Setup (28 Nov 2026)
+
 - Installed Docker, n8n, Mailpit, Git, Node, Python, VS Code
 - Cleaned up GitHub and added a profile README
 
 ## Week 1–2 (30 Nov – 9 Dec 2026)
 
 **What I built**
+
 - KEV watcher that checks CISA's exploited vulnerabilities list
 - A webhook that takes a vulnerability and returns its priority
 - My first portfolio project: upload a scan CSV, clean it, and email a summary report with the cleaned file attached
 
 **What I learned**
+
 - n8n passes data as items, and each item is one row of JSON
 - When to use a built-in node and when to write code (Summarize vs Code node gave the same answer in different shapes)
 - `{{ }}` only works in Expression mode. My email subject came out as raw text the first time!
 - Error workflows only fire on real runs, not test runs
 
 **What was hard**
-- Empty cells in the CSV made n8n drop the field completely, which broke Remove Duplicates. I fixed it by filling in a blank value.
 
+- Empty cells in the CSV made n8n drop the field completely, which broke Remove Duplicates. I fixed it by filling in a blank value.
 
 ## Week 3 (8 to 10 Dec): Claude in n8n
 
 **What I built**
+
 - Hooked Claude (Haiku) into my vuln pipeline. It now gives each finding a priority, a short summary for the asset owner, a fix and a "data issue" note.
 - Grouped 170 findings into 27 unique vulns so I make 27 calls, not 170.
 - Added a validator, a CISA KEV check, and an accuracy report email that shows where Claude and KEV disagree.
 - Merged Week 2 and Week 3 into one project folder: `projects/vulnerability-patch-assistant`.
 
 **What I learned**
+
 - System prompt = rules. User + AI example = shows Claude what a good answer looks like. The real prompt is just my data filled into a template.
 - Use the Structured Output Parser so I get JSON fields, not paragraphs.
 - If the prompt fields are blank, Claude copies the example. Lost some time on this when I renamed fields and forgot to update the prompt.
@@ -40,6 +45,7 @@
 ## Week 4 (10 to 11 Dec): full weekly patch report
 
 **What I built**
+
 - Added last week's scan to the form and compared both weeks in code: 14 new, 18 fixed, 156 still open.
 - Assigned each finding to a team (by host name for now, a CMDB in real life) and built a to-do list per team.
 - Claude drafts a follow-up email for each team. Claude writes only the opening and closing; the table of hosts, CVEs and deadlines comes from code.
@@ -49,11 +55,21 @@
 - Recorded a 5-minute demo of all 4 cases: no data, auto-send, disapprove, approve.
 
 **What I learned**
+
 - Merge (Append) is how you wait for two branches before comparing them.
 - Pinned data is great for saving money while building, but a forgotten pin gave me wrong results (Sort was still holding last week's data).
 - "Send and Wait for Response" continues on Disapprove too. You still need an If node to check the answer.
 - Edit Fields is a good magnifying glass for checking a node's output. Summarize is for counting.
 - Keep the AI to writing and judgment. Anything that has to be exact goes to code.
 
-**Next**
-- Weeks 5 and 6: agents and tools.
+## Week 5: agents, tools and MCP
+
+- Read "Building effective agents". Big lesson: using Claude doesn't make something an agent. It's an agent only when Claude picks the next step. My patch assistant is a workflow, and that's the right choice for it.
+- My 5 work tasks: weekly vuln report (workflow), SCCM compliance status (workflow), owner email with mitigation (workflow, Claude only writes), escalation email flag (workflow with a Claude classify step, could become an agent if it investigates first), ticket closure monitor (workflow).
+- Built the agent in the new n8n Agent tab (my n8n training helped here). Session memory is built in.
+- tool-CheckKEV: filter the 1.5 MB KEV feed in code, return one short answer. Never feed the whole file to Claude.
+- Debugged with the agent logs: agent sent "kev" instead of "cve". Field names and tool descriptions matter a lot.
+- Agent only used tools when needed (Log4Shell = no tool). It also flagged PAN-OS on a web server as a possible false positive by itself.
+- MCP: exposed OwnerLookup with the MCP Server Trigger, called it from the agent with MCP Client. Had to set the input to "From AI" and make the tool accept messy input.
+- Final version: moved both tools behind the MCP server, so the agent only has the MCP Client. Re-ran all 7 test questions on it, all tool calls go through MCP.
+- n8n wraps MCP results in untrusted_data, nice prompt injection defense.
