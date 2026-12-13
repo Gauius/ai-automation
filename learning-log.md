@@ -73,3 +73,15 @@
 - MCP: exposed OwnerLookup with the MCP Server Trigger, called it from the agent with MCP Client. Had to set the input to "From AI" and make the tool accept messy input.
 - Final version: moved both tools behind the MCP server, so the agent only has the MCP Client. Re-ran all 7 test questions on it, all tool calls go through MCP.
 - n8n wraps MCP results in untrusted_data, nice prompt injection defense.
+
+## Week 6: Security Helpdesk Triage Agent
+
+- Built a fake inbox of 30 helpdesk emails in Mailpit, with tricky ones on purpose (prompt injection, fake bank change, user who typed their password on a phishing site, HR and legal).
+- Design = routing: Claude classifies, a Switch sends each email to its path. Only the vuln questions use a real agent (KEV + owner lookup through my MCP server).
+- Added an automated Score node with an answer key. Category 29/30. Changed the prompt once, then stopped so I don't overfit to the test.
+- Lesson: one prompt fix can break another case (bitcoin spam became phishing).
+- Guardrail = 2 layers: Claude's needs_human flag + code rules. The injection email was caught by both. But code rules are dumb about context: "typed my password wrong" got flagged until I narrowed the regex.
+- LLM answers change between runs (needs_human 23 / 25 / 24). Code rules don't.
+- The AI Agent node only returns `output`, so I had to join the drafts back to the emails in code. Added a check that fails loudly if the counts don't match.
+- Agent looped once (~30 calls). Now I always set Max Iterations + a tool-use rule in the prompt + the spending limit in the Claude Console.
+- Daily summary to Slack with a bot token in an n8n credential (never in the node, so it's not in the export).
