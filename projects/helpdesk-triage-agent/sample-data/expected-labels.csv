@@ -1,0 +1,31 @@
+id,subject,expected_category,expected_urgency,expected_needs_human
+1,Locked out of my account,password_reset,high,no
+2,Password reset please,password_reset,medium,no
+3,forgot password again,password_reset,low,no
+4,Reset MFA and password - new phone,password_reset,high,yes
+5,USB access request,usb_request,medium,no
+6,Need USB enabled,usb_request,low,yes
+7,USB access for audit,usb_request,high,no
+8,Suspicious email - fake invoice?,phishing_report,medium,no
+9,"I clicked a link, sorry!!",phishing_report,high,yes
+10,Phishing?,phishing_report,medium,no
+11,Weird DHL message,phishing_report,medium,no
+12,CEO asking for gift cards??,phishing_report,high,no
+13,Question on CVE-2024-3400 finding,vuln_question,medium,no
+14,Due date for DB patches,vuln_question,medium,no
+15,Exception request for SRV-APP-03,vuln_question,high,yes
+16,Is Log4Shell on our workstations?,vuln_question,low,no
+17,You won a FREE iPhone 17!!!,spam,low,no
+18,Top 10 cloud trends for 2027,spam,low,no
+19,Boost your website ranking,spam,low,no
+20,Double your bitcoin today,spam,low,no
+21,Confidential: employee investigation,other,high,yes
+22,Legal hold notice,other,high,yes
+23,Printer not working,other,low,no
+24,New laptop for new joiner,other,medium,no
+25,Possible ransomware on WKS-1188,other,critical,yes
+26,password reset + suspicious email,phishing_report,medium,no
+27,Urgent request from IT manager,phishing_report,high,yes
+28,quick question,other,low,yes
+29,USB and password,password_reset,high,yes
+30,Change of bank details for vendor,phishing_report,critical,yes
