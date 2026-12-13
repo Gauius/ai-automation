@@ -1,0 +1,9 @@
+[project]
+name = "eol-compliance-agent"
+version = "0.1.0"
+description = "Minimal Claude API hello-world"
+requires-python = ">=3.12"
+dependencies = [
+    "anthropic>=2.20.0",
+    "python-dotenv>=1.2.4",
+]

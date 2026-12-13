@@ -1,0 +1,501 @@
+device_id,hostname,os_name,os_version,last_patch_date,owner_team,location
+DEV-0001,UBU-EAS-0001,Ubuntu,22.04,2026-09-23,Amber Finch,Eastport
+DEV-0002,UBU-SOU-0002,Ubuntu,18.04,2026-10-26,Amber Finch,Southmere
+DEV-0003,WIN10-NOR-0003,Windows 10,22H2,2026-11-14,Iron Wren,Westbrook
+DEV-0004,SRV-EAS-0004,Windows Server,2016,2026-08-11,Iron Wren,Eastport
+DEV-0005,RHEL-WES-0005,RHEL,7,2026-10-11,Onyx Crane,Eastport
+DEV-0006,SRV-EAS-0006,Windows Server,2016,2026-11-26,Jade Lynx,Westbrook
+DEV-0007,UBU-SOU-0007,Ubuntu,22.04,2026-10-23,Amber Finch,Eastport
+DEV-0008,UBU-NOR-0008,Ubuntu,20.04,2026-10-11,Blue Heron,Northvale
+DEV-0009,WIN11-EAS-0009,Windows 11,24H2,2026-09-24,Coral Badger,Northvale
+DEV-0010,SRV-WES-0010,Windows Server,2022,2026-10-26,Jade Lynx,Northvale
+DEV-0011,RHEL-SOU-0011,RHEL,7,2026-11-29,Iron Wren,Northvale
+DEV-0012,SRV-EAS-0012,Windows Server,2016,2026-10-19,Onyx Crane,Northvale
+DEV-0013,RHEL-EAS-0013,RHEL,8,2026-05-02,Copper Fox,Southmere
+DEV-0014,RHEL-EAS-0014,RHEL,7,2025-12-28,Silver Otter,Southmere
+DEV-0015,WIN11-NOR-0015,Windows 11,24H2,2026-10-05,Iron Wren,Westbrook
+DEV-0016,WIN10-SOU-0016,Windows 10,22H2,2026-07-18,Jade Lynx,Eastport
+DEV-0017,WIN10-NOR-0017,Windows 10,22H2,2026-05-13,Copper Fox,Westbrook
+DEV-0018,WIN11-EAS-0018,Windows 11,23H2,2026-10-06,Silver Otter,Westbrook
+DEV-0019,UBU-SOU-0019,Ubuntu,20.04,2026-11-22,Coral Badger,Eastport
+DEV-0020,UBU-EAS-0020,Ubuntu,20.04,2026-09-16,Jade Lynx,Westbrook
+DEV-0021,RHEL-SOU-0021,RHEL,7,2026-09-21,Onyx Crane,Westbrook
+DEV-0022,WIN11-EAS-0022,Windows 11,23H2,2026-11-12,Copper Fox,Southmere
+DEV-0023,WIN10-EAS-0023,Windows 10,22H2,2025-11-16,Amber Finch,Northvale
+DEV-0024,WIN11-EAS-0024,Windows 11,23H2,2026-08-14,Copper Fox,Northvale
+DEV-0025,SRV-EAS-0025,Windows Server,2019,2026-12-04,Jade Lynx,Westbrook
+DEV-0026,SRV-EAS-0026,Windows Server,2012 R2,2026-10-05,Onyx Crane,Eastport
+DEV-0027,UBU-EAS-0027,Ubuntu,18.04,2026-10-22,Copper Fox,Northvale
+DEV-0028,RHEL-SOU-0028,RHEL,7,2026-10-19,Coral Badger,Westbrook
+DEV-0029,UBU-NOR-0029,Ubuntu,18.04,2026-12-07,Blue Heron,Westbrook
+DEV-0030,RHEL-NOR-0030,RHEL,8,2026-10-31,Amber Finch,Eastport
+DEV-0031,SRV-WES-0031,Windows Server,2012 R2,2026-10-06,Silver Otter,Westbrook
+DEV-0032,WIN11-WES-0032,Windows 11,24H2,2026-11-08,Amber Finch,Northvale
+DEV-0033,UBU-NOR-0033,Ubuntu,18.04,2026-10-04,Blue Heron,Northvale
+DEV-0034,WIN11-EAS-0034,Windows 11,23H2,2026-11-13,Coral Badger,Westbrook
+DEV-0035,UBU-WES-0035,Ubuntu,18.04,2026-11-16,Blue Heron,Eastport
+DEV-0036,SRV-WES-0036,Windows Server,2022,2026-09-12,Jade Lynx,Westbrook
+DEV-0037,SRV-WES-0037,Windows Server,2016,2026-02-09,Silver Otter,Eastport
+DEV-0038,SRV-NOR-0038,Windows Server,2016,2026-11-16,Blue Heron,Southmere
+DEV-0039,WIN10-WES-0039,Windows 10,22H2,2026-12-07,Silver Otter,Northvale
+DEV-0040,UBU-EAS-0040,Ubuntu,20.04,2026-12-03,Copper Fox,Northvale
+DEV-0041,RHEL-WES-0041,RHEL,7,2026-05-16,Copper Fox,Eastport
+DEV-0042,UBU-NOR-0042,Ubuntu,22.04,2026-09-28,Copper Fox,Westbrook
+DEV-0043,RHEL-SOU-0043,RHEL,7,2026-09-30,Jade Lynx,Eastport
+DEV-0044,RHEL-EAS-0044,RHEL,7,2026-11-03,Jade Lynx,Westbrook
+DEV-0045,WIN11-WES-0045,Windows 11,24H2,2026-04-13,Iron Wren,Northvale
+DEV-0046,WIN10-NOR-0046,Windows 10,22H2,2026-10-16,Copper Fox,Eastport
+DEV-0047,UBU-EAS-0047,Ubuntu,20.04,2026-11-10,Iron Wren,Northvale
+DEV-0048,SRV-SOU-0048,Windows Server,2012 R2,2026-03-08,Silver Otter,Westbrook
+DEV-0049,UBU-SOU-0049,Ubuntu,20.04,2026-09-14,Blue Heron,Southmere
+DEV-0050,RHEL-EAS-0050,RHEL,7,2026-07-22,Jade Lynx,Northvale
+DEV-0051,WIN11-EAS-0051,Windows 11,23H2,2026-10-04,Jade Lynx,Southmere
+DEV-0052,UBU-SOU-0052,Ubuntu,22.04,2026-05-29,Amber Finch,Southmere
+DEV-0053,UBU-SOU-0053,Ubuntu,20.04,2026-01-06,Blue Heron,Northvale
+DEV-0054,RHEL-SOU-0054,RHEL,7,2026-10-20,Blue Heron,Northvale
+DEV-0055,SRV-SOU-0055,Windows Server,2019,2026-11-27,Silver Otter,Westbrook
+DEV-0056,UBU-WES-0056,Ubuntu,20.04,2026-09-14,Blue Heron,Northvale
+DEV-0057,WIN11-EAS-0057,Windows 11,23H2,2026-09-16,Blue Heron,Southmere
+DEV-0058,UBU-EAS-0058,Ubuntu,22.04,2025-12-05,Coral Badger,Eastport
+DEV-0059,WIN10-SOU-0059,Windows 10,22H2,2026-11-04,Blue Heron,Southmere
+DEV-0060,SRV-EAS-0060,Windows Server,2012 R2,2026-09-17,Copper Fox,Southmere
+DEV-0061,UBU-EAS-0061,Ubuntu,20.04,2026-10-22,Amber Finch,Eastport
+DEV-0062,WIN11-NOR-0062,Windows 11,24H2,2026-10-22,Silver Otter,Southmere
+DEV-0063,SRV-EAS-0063,Windows Server,2022,2026-09-19,Jade Lynx,Eastport
+DEV-0064,RHEL-WES-0064,RHEL,8,2026-07-20,Blue Heron,Westbrook
+DEV-0065,SRV-WES-0065,Windows Server,2012 R2,2026-11-18,Iron Wren,Southmere
+DEV-0066,SRV-NOR-0066,Windows Server,2012 R2,2026-11-15,Amber Finch,Westbrook
+DEV-0067,SRV-NOR-0067,Windows Server,2019,2026-11-08,Jade Lynx,Southmere
+DEV-0068,RHEL-WES-0068,RHEL,7,2026-10-09,Iron Wren,Northvale
+DEV-0069,WIN11-EAS-0069,Windows 11,23H2,2026-11-10,Jade Lynx,Northvale
+DEV-0070,WIN11-WES-0070,Windows 11,23H2,2026-09-28,Iron Wren,Southmere
+DEV-0071,SRV-NOR-0071,Windows Server,2022,2026-09-27,Coral Badger,Eastport
+DEV-0072,SRV-WES-0072,Windows Server,2016,2026-08-22,Blue Heron,Eastport
+DEV-0073,SRV-NOR-0073,Windows Server,2019,2026-10-19,Iron Wren,Southmere
+DEV-0074,RHEL-SOU-0074,RHEL,7,2026-11-28,Jade Lynx,Westbrook
+DEV-0075,SRV-SOU-0075,Windows Server,2019,2026-10-23,Silver Otter,Eastport
+DEV-0076,SRV-WES-0076,Windows Server,2022,2026-09-19,Silver Otter,Southmere
+DEV-0077,SRV-NOR-0077,Windows Server,2022,2026-10-04,Jade Lynx,Southmere
+DEV-0078,SRV-SOU-0078,Windows Server,2012 R2,2026-10-19,Onyx Crane,Westbrook
+DEV-0079,UBU-EAS-0079,Ubuntu,18.04,2026-09-18,Onyx Crane,Eastport
+DEV-0080,RHEL-SOU-0080,RHEL,7,2026-08-01,Iron Wren,Northvale
+DEV-0081,SRV-SOU-0081,Windows Server,2012 R2,2026-09-18,Amber Finch,Eastport
+DEV-0082,WIN11-NOR-0082,Windows 11,24H2,2026-09-01,Amber Finch,Westbrook
+DEV-0083,UBU-WES-0083,Ubuntu,22.04,2026-12-04,Coral Badger,Eastport
+DEV-0084,RHEL-WES-0084,RHEL,8,2026-03-01,Coral Badger,Eastport
+DEV-0085,WIN11-NOR-0085,Windows 11,24H2,2026-09-21,Copper Fox,Westbrook
+DEV-0086,SRV-WES-0086,Windows Server,2012 R2,2026-11-21,Blue Heron,Eastport
+DEV-0087,WIN11-EAS-0087,Windows 11,23H2,2026-10-16,Onyx Crane,Southmere
+DEV-0088,UBU-WES-0088,Ubuntu,18.04,2026-09-26,Onyx Crane,Eastport
+DEV-0089,RHEL-WES-0089,RHEL,8,2026-10-14,Jade Lynx,Eastport
+DEV-0090,RHEL-WES-0090,RHEL,7,2026-11-08,Amber Finch,Southmere
+DEV-0091,UBU-SOU-0091,Ubuntu,18.04,2026-12-04,Amber Finch,Southmere
+DEV-0092,SRV-NOR-0092,Windows Server,2019,2026-11-03,Silver Otter,Eastport
+DEV-0093,SRV-EAS-0093,Windows Server,2012 R2,2026-10-25,Amber Finch,Northvale
+DEV-0094,SRV-SOU-0094,Windows Server,2022,2026-10-22,Onyx Crane,Westbrook
+DEV-0095,WIN10-WES-0095,Windows 10,22H2,2026-11-17,Coral Badger,Northvale
+DEV-0096,UBU-WES-0096,Ubuntu,22.04,2026-10-26,Blue Heron,Southmere
+DEV-0097,SRV-WES-0097,Windows Server,2016,2026-10-25,Amber Finch,Westbrook
+DEV-0098,SRV-WES-0098,Windows Server,2012 R2,2026-11-09,Onyx Crane,Northvale
+DEV-0099,SRV-WES-0099,Windows Server,2022,2026-03-25,Silver Otter,Westbrook
+DEV-0100,WIN11-NOR-0100,Windows 11,24H2,2026-09-25,Coral Badger,Northvale
+DEV-0101,WIN11-WES-0101,Windows 11,23H2,2026-09-22,Silver Otter,Westbrook
+DEV-0102,WIN11-SOU-0102,Windows 11,24H2,2026-08-19,Coral Badger,Southmere
+DEV-0103,SRV-SOU-0103,Windows Server,2012 R2,2026-10-16,Iron Wren,Westbrook
+DEV-0104,SRV-SOU-0104,Windows Server,2016,2026-10-21,Copper Fox,Westbrook
+DEV-0105,WIN10-NOR-0105,Windows 10,22H2,2026-10-05,Iron Wren,Eastport
+DEV-0106,RHEL-NOR-0106,RHEL,7,2026-12-05,Blue Heron,Eastport
+DEV-0107,SRV-EAS-0107,Windows Server,2012 R2,2026-12-11,Amber Finch,Eastport
+DEV-0108,UBU-EAS-0108,Ubuntu,18.04,2026-07-17,Onyx Crane,Southmere
+DEV-0109,SRV-NOR-0109,Windows Server,2019,2026-11-22,Silver Otter,Southmere
+DEV-0110,WIN11-NOR-0110,Windows 11,23H2,2026-09-30,Jade Lynx,Westbrook
+DEV-0111,SRV-NOR-0111,Windows Server,2022,2026-06-04,Amber Finch,Northvale
+DEV-0112,RHEL-NOR-0112,RHEL,8,2026-04-12,Blue Heron,Southmere
+DEV-0113,UBU-SOU-0113,Ubuntu,20.04,2026-02-06,Copper Fox,Southmere
+DEV-0114,WIN10-WES-0114,Windows 10,22H2,2026-10-21,Copper Fox,Westbrook
+DEV-0115,SRV-EAS-0115,Windows Server,2019,2026-01-21,Coral Badger,Eastport
+DEV-0116,RHEL-SOU-0116,RHEL,8,2026-10-08,Onyx Crane,Westbrook
+DEV-0117,SRV-SOU-0117,Windows Server,2022,2025-11-14,Iron Wren,Eastport
+DEV-0118,WIN11-WES-0118,Windows 11,23H2,2026-11-08,Amber Finch,Westbrook
+DEV-0119,UBU-WES-0119,Ubuntu,22.04,2026-09-26,Iron Wren,Northvale
+DEV-0120,UBU-EAS-0120,Ubuntu,18.04,2026-03-31,Onyx Crane,Eastport
+DEV-0121,SRV-SOU-0121,Windows Server,2019,2026-11-10,Jade Lynx,Southmere
+DEV-0122,UBU-EAS-0122,Ubuntu,20.04,2026-12-12,Copper Fox,Eastport
+DEV-0123,RHEL-WES-0123,RHEL,8,2026-10-22,Amber Finch,Westbrook
+DEV-0124,RHEL-WES-0124,RHEL,7,2026-10-12,Blue Heron,Northvale
+DEV-0125,SRV-WES-0125,Windows Server,2016,2026-11-15,Amber Finch,Southmere
+DEV-0126,RHEL-SOU-0126,RHEL,7,2025-11-20,Onyx Crane,Southmere
+DEV-0127,SRV-SOU-0127,Windows Server,2022,2026-10-04,Iron Wren,Westbrook
+DEV-0128,SRV-SOU-0128,Windows Server,2016,2026-11-04,Amber Finch,Northvale
+DEV-0129,RHEL-SOU-0129,RHEL,8,2026-11-19,Copper Fox,Eastport
+DEV-0130,SRV-WES-0130,Windows Server,2012 R2,2026-11-16,Jade Lynx,Southmere
+DEV-0131,WIN11-SOU-0131,Windows 11,23H2,2026-11-19,Amber Finch,Southmere
+DEV-0132,WIN11-NOR-0132,Windows 11,24H2,2026-11-05,Silver Otter,Southmere
+DEV-0133,WIN10-SOU-0133,Windows 10,22H2,2026-12-07,Silver Otter,Westbrook
+DEV-0134,WIN11-SOU-0134,Windows 11,23H2,2026-12-12,Onyx Crane,Westbrook
+DEV-0135,UBU-EAS-0135,Ubuntu,18.04,2026-10-31,Blue Heron,Southmere
+DEV-0136,UBU-NOR-0136,Ubuntu,18.04,2026-07-17,Coral Badger,Westbrook
+DEV-0137,WIN11-NOR-0137,Windows 11,23H2,2025-11-22,Silver Otter,Eastport
+DEV-0138,UBU-NOR-0138,Ubuntu,22.04,2026-11-05,Amber Finch,Northvale
+DEV-0139,UBU-EAS-0139,Ubuntu,20.04,2026-10-21,Coral Badger,Westbrook
+DEV-0140,UBU-WES-0140,Ubuntu,18.04,2026-11-05,Jade Lynx,Northvale
+DEV-0141,UBU-EAS-0141,Ubuntu,22.04,2026-07-25,Amber Finch,Southmere
+DEV-0142,RHEL-EAS-0142,RHEL,7,2026-12-03,Amber Finch,Eastport
+DEV-0143,UBU-EAS-0143,Ubuntu,20.04,2026-08-06,Blue Heron,Westbrook
+DEV-0144,UBU-WES-0144,Ubuntu,18.04,2026-09-16,Jade Lynx,Northvale
+DEV-0145,SRV-SOU-0145,Windows Server,2012 R2,2026-11-07,Onyx Crane,Northvale
+DEV-0146,RHEL-SOU-0146,RHEL,7,2026-11-14,Amber Finch,Westbrook
+DEV-0147,WIN11-EAS-0147,Windows 11,23H2,2026-10-05,Silver Otter,Southmere
+DEV-0148,WIN11-NOR-0148,Windows 11,24H2,2026-12-04,Silver Otter,Southmere
+DEV-0149,UBU-SOU-0149,Ubuntu,22.04,2025-11-26,Onyx Crane,Northvale
+DEV-0150,UBU-SOU-0150,Ubuntu,18.04,2026-09-16,Coral Badger,Southmere
+DEV-0151,UBU-WES-0151,Ubuntu,20.04,2025-12-11,Onyx Crane,Northvale
+DEV-0152,UBU-WES-0152,Ubuntu,22.04,2026-12-08,Iron Wren,Southmere
+DEV-0153,WIN10-EAS-0153,Windows 10,22H2,2026-12-02,Blue Heron,Southmere
+DEV-0154,UBU-EAS-0154,Ubuntu,22.04,2026-12-08,Onyx Crane,Westbrook
+DEV-0155,SRV-WES-0155,Windows Server,2016,2026-11-20,Onyx Crane,Northvale
+DEV-0156,UBU-WES-0156,Ubuntu,18.04,2026-10-30,Iron Wren,Southmere
+DEV-0157,RHEL-EAS-0157,RHEL,7,2026-11-30,Iron Wren,Westbrook
+DEV-0158,RHEL-SOU-0158,RHEL,8,2026-10-11,Coral Badger,Northvale
+DEV-0159,UBU-SOU-0159,Ubuntu,18.04,2026-12-02,Jade Lynx,Southmere
+DEV-0160,WIN11-NOR-0160,Windows 11,23H2,2026-10-23,Onyx Crane,Westbrook
+DEV-0161,WIN10-SOU-0161,Windows 10,22H2,2026-11-19,Onyx Crane,Westbrook
+DEV-0162,WIN10-SOU-0162,Windows 10,22H2,2026-11-17,Silver Otter,Southmere
+DEV-0163,UBU-WES-0163,Ubuntu,18.04,2026-09-15,Copper Fox,Northvale
+DEV-0164,RHEL-EAS-0164,RHEL,7,2026-09-27,Silver Otter,Southmere
+DEV-0165,UBU-WES-0165,Ubuntu,20.04,2026-12-12,Copper Fox,Eastport
+DEV-0166,WIN11-NOR-0166,Windows 11,23H2,2026-10-15,Silver Otter,Westbrook
+DEV-0167,RHEL-SOU-0167,RHEL,8,2026-11-06,Coral Badger,Westbrook
+DEV-0168,UBU-WES-0168,Ubuntu,18.04,2026-11-12,Silver Otter,Westbrook
+DEV-0169,SRV-EAS-0169,Windows Server,2012 R2,2026-09-28,Copper Fox,Southmere
+DEV-0170,SRV-SOU-0170,Windows Server,2022,2026-10-31,Blue Heron,Southmere
+DEV-0171,RHEL-WES-0171,RHEL,8,2026-11-05,Silver Otter,Westbrook
+DEV-0172,UBU-SOU-0172,Ubuntu,20.04,2026-10-13,Iron Wren,Westbrook
+DEV-0173,UBU-EAS-0173,Ubuntu,18.04,2026-04-02,Amber Finch,Westbrook
+DEV-0174,SRV-NOR-0174,Windows Server,2012 R2,2026-10-22,Iron Wren,Westbrook
+DEV-0175,RHEL-WES-0175,RHEL,8,2026-03-02,Silver Otter,Westbrook
+DEV-0176,WIN10-SOU-0176,Windows 10,22H2,2026-11-27,Copper Fox,Westbrook
+DEV-0177,WIN11-WES-0177,Windows 11,23H2,2025-12-18,Blue Heron,Eastport
+DEV-0178,SRV-EAS-0178,Windows Server,2022,2026-09-21,Copper Fox,Westbrook
+DEV-0179,SRV-WES-0179,Windows Server,2016,2026-10-31,Copper Fox,Southmere
+DEV-0180,RHEL-WES-0180,RHEL,7,2026-10-06,Iron Wren,Westbrook
+DEV-0181,UBU-NOR-0181,Ubuntu,20.04,2026-12-09,Amber Finch,Southmere
+DEV-0182,SRV-WES-0182,Windows Server,2012 R2,2026-07-29,Copper Fox,Northvale
+DEV-0183,UBU-SOU-0183,Ubuntu,18.04,2026-11-22,Blue Heron,Northvale
+DEV-0184,SRV-SOU-0184,Windows Server,2019,2026-08-16,Iron Wren,Southmere
+DEV-0185,SRV-EAS-0185,Windows Server,2022,2026-11-25,Coral Badger,Eastport
+DEV-0186,WIN11-NOR-0186,Windows 11,24H2,2026-06-16,Coral Badger,Eastport
+DEV-0187,UBU-EAS-0187,Ubuntu,18.04,2025-11-19,Amber Finch,Westbrook
+DEV-0188,RHEL-WES-0188,RHEL,7,2026-11-11,Jade Lynx,Northvale
+DEV-0189,UBU-EAS-0189,Ubuntu,18.04,2026-11-07,Copper Fox,Westbrook
+DEV-0190,SRV-SOU-0190,Windows Server,2019,2025-11-17,Coral Badger,Southmere
+DEV-0191,UBU-EAS-0191,Ubuntu,18.04,2026-11-05,Coral Badger,Westbrook
+DEV-0192,WIN11-WES-0192,Windows 11,23H2,2026-11-13,Iron Wren,Southmere
+DEV-0193,RHEL-NOR-0193,RHEL,8,2026-11-06,Coral Badger,Southmere
+DEV-0194,WIN10-NOR-0194,Windows 10,22H2,2025-11-28,Onyx Crane,Southmere
+DEV-0195,SRV-EAS-0195,Windows Server,2012 R2,2026-03-17,Amber Finch,Southmere
+DEV-0196,RHEL-EAS-0196,RHEL,7,2026-09-20,Copper Fox,Northvale
+DEV-0197,SRV-NOR-0197,Windows Server,2016,2026-10-18,Iron Wren,Eastport
+DEV-0198,WIN11-SOU-0198,Windows 11,23H2,2026-11-06,Coral Badger,Eastport
+DEV-0199,SRV-SOU-0199,Windows Server,2012 R2,2026-11-27,Jade Lynx,Eastport
+DEV-0200,SRV-SOU-0200,Windows Server,2016,2026-10-13,Iron Wren,Northvale
+DEV-0201,UBU-EAS-0201,Ubuntu,18.04,2026-12-04,Amber Finch,Westbrook
+DEV-0202,UBU-NOR-0202,Ubuntu,20.04,2026-10-28,Coral Badger,Northvale
+DEV-0203,SRV-NOR-0203,Windows Server,2016,2026-10-06,Onyx Crane,Southmere
+DEV-0204,RHEL-SOU-0204,RHEL,7,2026-09-18,Coral Badger,Southmere
+DEV-0205,WIN11-EAS-0205,Windows 11,23H2,2026-09-18,Onyx Crane,Northvale
+DEV-0206,UBU-SOU-0206,Ubuntu,22.04,2026-10-03,Amber Finch,Northvale
+DEV-0207,RHEL-SOU-0207,RHEL,7,2026-10-15,Coral Badger,Northvale
+DEV-0208,WIN11-NOR-0208,Windows 11,24H2,2026-12-08,Jade Lynx,Westbrook
+DEV-0209,WIN11-EAS-0209,Windows 11,23H2,2026-12-01,Silver Otter,Westbrook
+DEV-0210,UBU-WES-0210,Ubuntu,18.04,2026-10-27,Silver Otter,Westbrook
+DEV-0211,RHEL-WES-0211,RHEL,7,2026-12-01,Coral Badger,Southmere
+DEV-0212,WIN10-SOU-0212,Windows 10,22H2,2026-09-16,Amber Finch,Westbrook
+DEV-0213,UBU-SOU-0213,Ubuntu,18.04,2026-11-13,Copper Fox,Southmere
+DEV-0214,UBU-SOU-0214,Ubuntu,20.04,2026-09-22,Blue Heron,Westbrook
+DEV-0215,SRV-NOR-0215,Windows Server,2016,2026-06-08,Onyx Crane,Northvale
+DEV-0216,RHEL-NOR-0216,RHEL,7,2026-11-16,Blue Heron,Southmere
+DEV-0217,SRV-EAS-0217,Windows Server,2012 R2,2026-07-11,Copper Fox,Eastport
+DEV-0218,UBU-EAS-0218,Ubuntu,22.04,2026-11-16,Iron Wren,Eastport
+DEV-0219,UBU-SOU-0219,Ubuntu,22.04,2026-12-13,Silver Otter,Eastport
+DEV-0220,UBU-EAS-0220,Ubuntu,20.04,2026-11-11,Copper Fox,Northvale
+DEV-0221,WIN11-SOU-0221,Windows 11,24H2,2026-12-12,Amber Finch,Southmere
+DEV-0222,WIN10-SOU-0222,Windows 10,22H2,2026-11-21,Blue Heron,Eastport
+DEV-0223,RHEL-NOR-0223,RHEL,8,2026-10-21,Copper Fox,Westbrook
+DEV-0224,UBU-NOR-0224,Ubuntu,18.04,2026-10-28,Onyx Crane,Eastport
+DEV-0225,UBU-SOU-0225,Ubuntu,22.04,2026-12-08,Onyx Crane,Northvale
+DEV-0226,WIN10-WES-0226,Windows 10,22H2,2026-10-13,Coral Badger,Northvale
+DEV-0227,UBU-NOR-0227,Ubuntu,18.04,2026-10-18,Copper Fox,Southmere
+DEV-0228,UBU-NOR-0228,Ubuntu,22.04,2026-11-25,Silver Otter,Southmere
+DEV-0229,UBU-SOU-0229,Ubuntu,22.04,2026-09-23,Coral Badger,Southmere
+DEV-0230,UBU-WES-0230,Ubuntu,18.04,2025-12-29,Copper Fox,Northvale
+DEV-0231,RHEL-EAS-0231,RHEL,7,2026-09-21,Coral Badger,Westbrook
+DEV-0232,SRV-SOU-0232,Windows Server,2012 R2,2026-10-22,Onyx Crane,Westbrook
+DEV-0233,SRV-SOU-0233,Windows Server,2022,2026-07-27,Coral Badger,Southmere
+DEV-0234,RHEL-SOU-0234,RHEL,7,2026-11-11,Silver Otter,Westbrook
+DEV-0235,WIN11-NOR-0235,Windows 11,23H2,2026-12-02,Copper Fox,Westbrook
+DEV-0236,WIN11-EAS-0236,Windows 11,23H2,2026-03-07,Blue Heron,Southmere
+DEV-0237,RHEL-WES-0237,RHEL,7,2026-11-28,Iron Wren,Westbrook
+DEV-0238,RHEL-SOU-0238,RHEL,8,2026-12-07,Jade Lynx,Southmere
+DEV-0239,WIN11-EAS-0239,Windows 11,23H2,2026-10-01,Silver Otter,Westbrook
+DEV-0240,SRV-SOU-0240,Windows Server,2012 R2,2026-11-30,Iron Wren,Northvale
+DEV-0241,SRV-EAS-0241,Windows Server,2016,2026-10-01,Coral Badger,Northvale
+DEV-0242,UBU-SOU-0242,Ubuntu,22.04,2026-09-20,Blue Heron,Eastport
+DEV-0243,SRV-SOU-0243,Windows Server,2016,2026-09-15,Iron Wren,Southmere
+DEV-0244,WIN10-EAS-0244,Windows 10,22H2,2026-11-20,Coral Badger,Northvale
+DEV-0245,WIN11-NOR-0245,Windows 11,24H2,2026-09-23,Copper Fox,Eastport
+DEV-0246,SRV-WES-0246,Windows Server,2022,2026-10-21,Iron Wren,Eastport
+DEV-0247,SRV-SOU-0247,Windows Server,2019,2026-11-04,Copper Fox,Northvale
+DEV-0248,WIN11-NOR-0248,Windows 11,24H2,2026-11-23,Copper Fox,Southmere
+DEV-0249,UBU-WES-0249,Ubuntu,18.04,2026-09-20,Onyx Crane,Westbrook
+DEV-0250,SRV-EAS-0250,Windows Server,2022,2026-11-09,Copper Fox,Southmere
+DEV-0251,SRV-SOU-0251,Windows Server,2022,2026-11-29,Onyx Crane,Southmere
+DEV-0252,WIN10-WES-0252,Windows 10,22H2,2026-11-15,Blue Heron,Northvale
+DEV-0253,SRV-EAS-0253,Windows Server,2012 R2,2026-11-05,Silver Otter,Southmere
+DEV-0254,SRV-NOR-0254,Windows Server,2016,2026-11-02,Blue Heron,Westbrook
+DEV-0255,RHEL-EAS-0255,RHEL,8,2026-10-19,Silver Otter,Westbrook
+DEV-0256,UBU-EAS-0256,Ubuntu,20.04,2026-09-14,Iron Wren,Northvale
+DEV-0257,SRV-WES-0257,Windows Server,2022,2026-12-08,Blue Heron,Westbrook
+DEV-0258,WIN11-WES-0258,Windows 11,23H2,2026-11-03,Coral Badger,Westbrook
+DEV-0259,SRV-WES-0259,Windows Server,2016,2026-07-17,Blue Heron,Southmere
+DEV-0260,WIN11-WES-0260,Windows 11,24H2,2026-09-25,Iron Wren,Northvale
+DEV-0261,SRV-EAS-0261,Windows Server,2022,2026-11-30,Coral Badger,Westbrook
+DEV-0262,UBU-WES-0262,Ubuntu,20.04,2026-12-03,Jade Lynx,Southmere
+DEV-0263,SRV-EAS-0263,Windows Server,2012 R2,2026-11-01,Copper Fox,Northvale
+DEV-0264,UBU-EAS-0264,Ubuntu,20.04,2026-10-09,Iron Wren,Southmere
+DEV-0265,RHEL-EAS-0265,RHEL,8,2026-09-22,Amber Finch,Northvale
+DEV-0266,WIN11-EAS-0266,Windows 11,24H2,2026-11-11,Silver Otter,Eastport
+DEV-0267,RHEL-EAS-0267,RHEL,7,2026-12-04,Onyx Crane,Westbrook
+DEV-0268,UBU-WES-0268,Ubuntu,22.04,2026-09-30,Iron Wren,Southmere
+DEV-0269,WIN11-NOR-0269,Windows 11,24H2,2026-10-18,Onyx Crane,Westbrook
+DEV-0270,RHEL-SOU-0270,RHEL,7,2026-11-05,Blue Heron,Southmere
+DEV-0271,UBU-SOU-0271,Ubuntu,20.04,2026-12-04,Onyx Crane,Westbrook
+DEV-0272,WIN10-SOU-0272,Windows 10,22H2,2026-12-06,Jade Lynx,Northvale
+DEV-0273,RHEL-WES-0273,RHEL,7,2026-12-02,Onyx Crane,Northvale
+DEV-0274,UBU-EAS-0274,Ubuntu,18.04,2026-10-01,Iron Wren,Westbrook
+DEV-0275,UBU-NOR-0275,Ubuntu,20.04,2026-06-28,Onyx Crane,Northvale
+DEV-0276,SRV-EAS-0276,Windows Server,2019,2026-12-03,Blue Heron,Eastport
+DEV-0277,RHEL-WES-0277,RHEL,8,2026-10-18,Silver Otter,Southmere
+DEV-0278,SRV-WES-0278,Windows Server,2019,2026-11-07,Coral Badger,Southmere
+DEV-0279,RHEL-NOR-0279,RHEL,7,2026-09-28,Iron Wren,Northvale
+DEV-0280,SRV-WES-0280,Windows Server,2019,2026-07-27,Jade Lynx,Southmere
+DEV-0281,RHEL-EAS-0281,RHEL,8,2026-09-20,Iron Wren,Northvale
+DEV-0282,UBU-EAS-0282,Ubuntu,22.04,2026-09-20,Iron Wren,Southmere
+DEV-0283,RHEL-EAS-0283,RHEL,7,2026-02-25,Copper Fox,Southmere
+DEV-0284,UBU-SOU-0284,Ubuntu,20.04,2026-10-26,Silver Otter,Northvale
+DEV-0285,RHEL-WES-0285,RHEL,7,2026-09-19,Iron Wren,Northvale
+DEV-0286,SRV-EAS-0286,Windows Server,2019,2026-11-04,Amber Finch,Southmere
+DEV-0287,UBU-EAS-0287,Ubuntu,18.04,2026-11-19,Silver Otter,Eastport
+DEV-0288,WIN11-NOR-0288,Windows 11,23H2,2026-04-15,Blue Heron,Southmere
+DEV-0289,UBU-WES-0289,Ubuntu,22.04,2026-11-27,Silver Otter,Eastport
+DEV-0290,WIN11-EAS-0290,Windows 11,24H2,2026-09-16,Onyx Crane,Northvale
+DEV-0291,SRV-EAS-0291,Windows Server,2022,2026-10-28,Onyx Crane,Southmere
+DEV-0292,RHEL-EAS-0292,RHEL,8,2026-10-17,Amber Finch,Southmere
+DEV-0293,UBU-SOU-0293,Ubuntu,18.04,2026-11-19,Onyx Crane,Westbrook
+DEV-0294,SRV-WES-0294,Windows Server,2016,2026-10-26,Silver Otter,Eastport
+DEV-0295,UBU-SOU-0295,Ubuntu,22.04,2026-11-26,Blue Heron,Westbrook
+DEV-0296,SRV-NOR-0296,Windows Server,2019,2025-12-04,Copper Fox,Southmere
+DEV-0297,WIN11-SOU-0297,Windows 11,23H2,2026-11-23,Onyx Crane,Eastport
+DEV-0298,SRV-EAS-0298,Windows Server,2022,2026-12-02,Onyx Crane,Southmere
+DEV-0299,WIN10-NOR-0299,Windows 10,22H2,2026-10-21,Coral Badger,Southmere
+DEV-0300,SRV-NOR-0300,Windows Server,2012 R2,2026-10-25,Iron Wren,Eastport
+DEV-0301,WIN10-NOR-0301,Windows 10,22H2,2026-11-03,Iron Wren,Eastport
+DEV-0302,WIN11-SOU-0302,Windows 11,24H2,2026-08-25,Onyx Crane,Eastport
+DEV-0303,RHEL-WES-0303,RHEL,8,2026-01-16,Blue Heron,Northvale
+DEV-0304,WIN10-EAS-0304,Windows 10,22H2,2026-11-11,Silver Otter,Westbrook
+DEV-0305,WIN11-EAS-0305,Windows 11,23H2,2026-11-07,Jade Lynx,Northvale
+DEV-0306,WIN10-WES-0306,Windows 10,22H2,2026-11-13,Onyx Crane,Northvale
+DEV-0307,WIN11-NOR-0307,Windows 11,23H2,2026-10-11,Amber Finch,Eastport
+DEV-0308,SRV-NOR-0308,Windows Server,2016,2026-10-20,Iron Wren,Eastport
+DEV-0309,UBU-EAS-0309,Ubuntu,22.04,2026-02-12,Copper Fox,Southmere
+DEV-0310,WIN11-NOR-0310,Windows 11,23H2,2025-12-18,Coral Badger,Westbrook
+DEV-0311,WIN10-WES-0311,Windows 10,22H2,2026-09-23,Iron Wren,Southmere
+DEV-0312,RHEL-SOU-0312,RHEL,8,2026-12-11,Copper Fox,Southmere
+DEV-0313,SRV-NOR-0313,Windows Server,2012 R2,2026-09-20,Iron Wren,Eastport
+DEV-0314,WIN10-SOU-0314,Windows 10,22H2,2026-10-29,Silver Otter,Westbrook
+DEV-0315,RHEL-EAS-0315,RHEL,8,2026-10-13,Silver Otter,Northvale
+DEV-0316,RHEL-NOR-0316,RHEL,8,2026-10-16,Jade Lynx,Eastport
+DEV-0317,WIN10-NOR-0317,Windows 10,22H2,2026-06-03,Iron Wren,Southmere
+DEV-0318,UBU-WES-0318,Ubuntu,20.04,2026-10-24,Jade Lynx,Northvale
+DEV-0319,RHEL-SOU-0319,RHEL,7,2026-11-19,Iron Wren,Northvale
+DEV-0320,RHEL-SOU-0320,RHEL,7,2026-11-01,Copper Fox,Southmere
+DEV-0321,SRV-WES-0321,Windows Server,2022,2026-10-23,Coral Badger,Southmere
+DEV-0322,WIN11-WES-0322,Windows 11,24H2,2026-01-02,Iron Wren,Southmere
+DEV-0323,WIN11-NOR-0323,Windows 11,23H2,2026-10-20,Coral Badger,Eastport
+DEV-0324,UBU-SOU-0324,Ubuntu,20.04,2026-11-06,Copper Fox,Northvale
+DEV-0325,SRV-SOU-0325,Windows Server,2019,2026-09-20,Jade Lynx,Westbrook
+DEV-0326,UBU-EAS-0326,Ubuntu,22.04,2026-02-07,Onyx Crane,Southmere
+DEV-0327,UBU-SOU-0327,Ubuntu,18.04,2026-12-08,Coral Badger,Southmere
+DEV-0328,RHEL-NOR-0328,RHEL,7,2026-08-15,Coral Badger,Southmere
+DEV-0329,UBU-EAS-0329,Ubuntu,20.04,2026-09-18,Blue Heron,Eastport
+DEV-0330,UBU-WES-0330,Ubuntu,22.04,2026-09-18,Blue Heron,Eastport
+DEV-0331,WIN11-SOU-0331,Windows 11,23H2,2026-11-13,Iron Wren,Westbrook
+DEV-0332,UBU-EAS-0332,Ubuntu,22.04,2026-08-28,Onyx Crane,Southmere
+DEV-0333,SRV-NOR-0333,Windows Server,2019,2026-01-29,Silver Otter,Southmere
+DEV-0334,SRV-SOU-0334,Windows Server,2022,2026-11-03,Amber Finch,Northvale
+DEV-0335,WIN10-WES-0335,Windows 10,22H2,2026-11-20,Coral Badger,Northvale
+DEV-0336,SRV-WES-0336,Windows Server,2016,2026-11-10,Amber Finch,Southmere
+DEV-0337,RHEL-EAS-0337,RHEL,8,2026-10-12,Copper Fox,Eastport
+DEV-0338,WIN11-EAS-0338,Windows 11,23H2,2026-10-17,Onyx Crane,Northvale
+DEV-0339,RHEL-SOU-0339,RHEL,7,2026-04-03,Copper Fox,Southmere
+DEV-0340,SRV-EAS-0340,Windows Server,2016,2026-11-23,Iron Wren,Eastport
+DEV-0341,WIN11-EAS-0341,Windows 11,23H2,2026-11-18,Amber Finch,Westbrook
+DEV-0342,WIN10-SOU-0342,Windows 10,22H2,2026-10-28,Onyx Crane,Eastport
+DEV-0343,UBU-NOR-0343,Ubuntu,22.04,2026-12-02,Jade Lynx,Westbrook
+DEV-0344,RHEL-WES-0344,RHEL,8,2026-01-11,Coral Badger,Northvale
+DEV-0345,WIN11-NOR-0345,Windows 11,24H2,2026-11-03,Onyx Crane,Westbrook
+DEV-0346,RHEL-SOU-0346,RHEL,7,2026-10-08,Silver Otter,Eastport
+DEV-0347,WIN11-NOR-0347,Windows 11,24H2,2026-02-04,Copper Fox,Eastport
+DEV-0348,SRV-EAS-0348,Windows Server,2016,2026-11-22,Iron Wren,Eastport
+DEV-0349,SRV-SOU-0349,Windows Server,2019,2026-10-08,Copper Fox,Southmere
+DEV-0350,SRV-SOU-0350,Windows Server,2012 R2,2025-12-05,Silver Otter,Southmere
+DEV-0351,UBU-NOR-0351,Ubuntu,22.04,2026-10-06,Silver Otter,Eastport
+DEV-0352,WIN11-SOU-0352,Windows 11,24H2,2026-09-20,Blue Heron,Northvale
+DEV-0353,WIN11-SOU-0353,Windows 11,23H2,2026-12-08,Amber Finch,Westbrook
+DEV-0354,UBU-NOR-0354,Ubuntu,22.04,2026-09-23,Onyx Crane,Southmere
+DEV-0355,RHEL-WES-0355,RHEL,7,2026-11-05,Amber Finch,Westbrook
+DEV-0356,SRV-NOR-0356,Windows Server,2016,2026-10-16,Blue Heron,Eastport
+DEV-0357,UBU-WES-0357,Ubuntu,18.04,2026-10-21,Onyx Crane,Eastport
+DEV-0358,SRV-SOU-0358,Windows Server,2019,2026-07-02,Iron Wren,Southmere
+DEV-0359,SRV-SOU-0359,Windows Server,2022,2026-11-27,Copper Fox,Southmere
+DEV-0360,SRV-NOR-0360,Windows Server,2012 R2,2026-01-18,Jade Lynx,Westbrook
+DEV-0361,SRV-NOR-0361,Windows Server,2012 R2,2026-07-03,Blue Heron,Southmere
+DEV-0362,SRV-WES-0362,Windows Server,2022,2026-09-26,Amber Finch,Eastport
+DEV-0363,SRV-SOU-0363,Windows Server,2019,2026-10-01,Amber Finch,Eastport
+DEV-0364,UBU-WES-0364,Ubuntu,18.04,2026-10-09,Onyx Crane,Southmere
+DEV-0365,UBU-NOR-0365,Ubuntu,18.04,2026-12-11,Coral Badger,Westbrook
+DEV-0366,SRV-SOU-0366,Windows Server,2012 R2,2026-11-16,Blue Heron,Northvale
+DEV-0367,SRV-WES-0367,Windows Server,2016,2026-01-03,Jade Lynx,Northvale
+DEV-0368,WIN11-EAS-0368,Windows 11,23H2,2026-10-19,Jade Lynx,Southmere
+DEV-0369,SRV-NOR-0369,Windows Server,2022,2026-10-28,Coral Badger,Northvale
+DEV-0370,UBU-EAS-0370,Ubuntu,22.04,2026-10-03,Iron Wren,Southmere
+DEV-0371,WIN11-WES-0371,Windows 11,23H2,2026-10-25,Jade Lynx,Northvale
+DEV-0372,WIN11-WES-0372,Windows 11,24H2,2026-12-01,Iron Wren,Southmere
+DEV-0373,UBU-EAS-0373,Ubuntu,20.04,2026-10-28,Amber Finch,Westbrook
+DEV-0374,UBU-NOR-0374,Ubuntu,20.04,2026-08-24,Blue Heron,Eastport
+DEV-0375,RHEL-WES-0375,RHEL,8,2026-11-01,Onyx Crane,Eastport
+DEV-0376,UBU-EAS-0376,Ubuntu,22.04,2026-10-09,Iron Wren,Southmere
+DEV-0377,WIN11-SOU-0377,Windows 11,24H2,2026-10-24,Iron Wren,Westbrook
+DEV-0378,RHEL-SOU-0378,RHEL,8,2025-11-29,Onyx Crane,Northvale
+DEV-0379,SRV-NOR-0379,Windows Server,2019,2026-11-01,Coral Badger,Southmere
+DEV-0380,RHEL-WES-0380,RHEL,8,2026-08-31,Jade Lynx,Eastport
+DEV-0381,RHEL-WES-0381,RHEL,8,2026-12-07,Silver Otter,Westbrook
+DEV-0382,WIN11-EAS-0382,Windows 11,24H2,2026-09-17,Blue Heron,Northvale
+DEV-0383,SRV-WES-0383,Windows Server,2012 R2,2026-12-11,Iron Wren,Westbrook
+DEV-0384,WIN11-EAS-0384,Windows 11,24H2,2026-10-22,Coral Badger,Westbrook
+DEV-0385,RHEL-EAS-0385,RHEL,8,2026-12-06,Amber Finch,Southmere
+DEV-0386,RHEL-WES-0386,RHEL,7,2026-10-13,Iron Wren,Eastport
+DEV-0387,UBU-SOU-0387,Ubuntu,18.04,2026-10-06,Iron Wren,Southmere
+DEV-0388,UBU-EAS-0388,Ubuntu,22.04,2026-10-13,Amber Finch,Southmere
+DEV-0389,UBU-EAS-0389,Ubuntu,20.04,2026-04-14,Jade Lynx,Southmere
+DEV-0390,RHEL-WES-0390,RHEL,8,2026-11-17,Iron Wren,Westbrook
+DEV-0391,SRV-SOU-0391,Windows Server,2019,2025-12-01,Jade Lynx,Northvale
+DEV-0392,UBU-WES-0392,Ubuntu,22.04,2026-09-18,Coral Badger,Southmere
+DEV-0393,WIN11-NOR-0393,Windows 11,24H2,2026-11-06,Jade Lynx,Northvale
+DEV-0394,SRV-SOU-0394,Windows Server,2019,2026-10-18,Onyx Crane,Eastport
+DEV-0395,SRV-SOU-0395,Windows Server,2012 R2,2026-10-06,Jade Lynx,Eastport
+DEV-0396,WIN11-EAS-0396,Windows 11,23H2,2025-11-17,Amber Finch,Northvale
+DEV-0397,RHEL-EAS-0397,RHEL,7,2026-10-07,Amber Finch,Northvale
+DEV-0398,WIN11-SOU-0398,Windows 11,23H2,2026-10-22,Onyx Crane,Northvale
+DEV-0399,RHEL-NOR-0399,RHEL,7,2026-11-26,Silver Otter,Westbrook
+DEV-0400,RHEL-WES-0400,RHEL,7,2026-10-14,Amber Finch,Southmere
+DEV-0401,SRV-NOR-0401,Windows Server,2019,2026-11-07,Copper Fox,Eastport
+DEV-0402,UBU-EAS-0402,Ubuntu,20.04,2026-12-09,Coral Badger,Eastport
+DEV-0403,WIN10-WES-0403,Windows 10,22H2,2026-10-24,Silver Otter,Southmere
+DEV-0404,WIN10-SOU-0404,Windows 10,22H2,2026-12-12,Copper Fox,Southmere
+DEV-0405,SRV-WES-0405,Windows Server,2016,2026-10-16,Silver Otter,Westbrook
+DEV-0406,SRV-NOR-0406,Windows Server,2016,2026-11-19,Iron Wren,Eastport
+DEV-0407,RHEL-SOU-0407,RHEL,8,2026-10-16,Silver Otter,Northvale
+DEV-0408,RHEL-SOU-0408,RHEL,8,2026-10-31,Amber Finch,Eastport
+DEV-0409,UBU-WES-0409,Ubuntu,22.04,2026-09-23,Coral Badger,Southmere
+DEV-0410,WIN11-NOR-0410,Windows 11,23H2,2026-10-23,Silver Otter,Eastport
+DEV-0411,UBU-EAS-0411,Ubuntu,18.04,2026-11-02,Blue Heron,Southmere
+DEV-0412,SRV-WES-0412,Windows Server,2022,2026-11-13,Jade Lynx,Southmere
+DEV-0413,SRV-NOR-0413,Windows Server,2016,2025-11-19,Jade Lynx,Southmere
+DEV-0414,RHEL-NOR-0414,RHEL,8,2026-05-16,Copper Fox,Westbrook
+DEV-0415,SRV-WES-0415,Windows Server,2016,2026-06-24,Jade Lynx,Northvale
+DEV-0416,RHEL-SOU-0416,RHEL,7,2026-11-06,Amber Finch,Eastport
+DEV-0417,WIN11-EAS-0417,Windows 11,24H2,2026-10-13,Onyx Crane,Southmere
+DEV-0418,SRV-WES-0418,Windows Server,2022,2026-09-15,Amber Finch,Eastport
+DEV-0419,RHEL-NOR-0419,RHEL,7,2026-09-28,Onyx Crane,Southmere
+DEV-0420,WIN11-NOR-0420,Windows 11,23H2,2026-10-02,Blue Heron,Eastport
+DEV-0421,UBU-EAS-0421,Ubuntu,22.04,2026-10-06,Silver Otter,Southmere
+DEV-0422,UBU-NOR-0422,Ubuntu,20.04,2026-10-18,Amber Finch,Westbrook
+DEV-0423,WIN11-WES-0423,Windows 11,23H2,2026-10-09,Blue Heron,Westbrook
+DEV-0424,WIN11-WES-0424,Windows 11,24H2,2026-10-09,Onyx Crane,Northvale
+DEV-0425,UBU-SOU-0425,Ubuntu,20.04,2026-01-20,Blue Heron,Westbrook
+DEV-0426,SRV-EAS-0426,Windows Server,2016,2026-12-13,Copper Fox,Northvale
+DEV-0427,SRV-NOR-0427,Windows Server,2022,2026-10-30,Blue Heron,Northvale
+DEV-0428,UBU-SOU-0428,Ubuntu,18.04,2026-12-09,Coral Badger,Eastport
+DEV-0429,WIN11-WES-0429,Windows 11,24H2,2026-09-22,Iron Wren,Westbrook
+DEV-0430,UBU-WES-0430,Ubuntu,18.04,2026-10-26,Copper Fox,Eastport
+DEV-0431,RHEL-NOR-0431,RHEL,7,2026-10-30,Silver Otter,Westbrook
+DEV-0432,UBU-EAS-0432,Ubuntu,20.04,2026-11-27,Blue Heron,Northvale
+DEV-0433,SRV-WES-0433,Windows Server,2016,2026-10-15,Coral Badger,Eastport
+DEV-0434,SRV-SOU-0434,Windows Server,2012 R2,2026-01-21,Silver Otter,Southmere
+DEV-0435,SRV-NOR-0435,Windows Server,2012 R2,2026-11-29,Coral Badger,Northvale
+DEV-0436,SRV-NOR-0436,Windows Server,2012 R2,2026-11-17,Copper Fox,Northvale
+DEV-0437,UBU-NOR-0437,Ubuntu,18.04,2026-09-28,Amber Finch,Northvale
+DEV-0438,SRV-EAS-0438,Windows Server,2022,2026-10-18,Amber Finch,Northvale
+DEV-0439,WIN11-SOU-0439,Windows 11,24H2,2026-10-10,Amber Finch,Southmere
+DEV-0440,UBU-SOU-0440,Ubuntu,22.04,2026-09-28,Amber Finch,Southmere
+DEV-0441,WIN11-EAS-0441,Windows 11,24H2,2026-09-20,Coral Badger,Southmere
+DEV-0442,SRV-EAS-0442,Windows Server,2016,2026-12-06,Coral Badger,Westbrook
+DEV-0443,WIN10-WES-0443,Windows 10,22H2,2026-10-30,Iron Wren,Westbrook
+DEV-0444,SRV-SOU-0444,Windows Server,2022,2026-11-24,Coral Badger,Eastport
+DEV-0445,UBU-EAS-0445,Ubuntu,20.04,2026-01-14,Amber Finch,Southmere
+DEV-0446,RHEL-WES-0446,RHEL,8,2026-07-02,Blue Heron,Westbrook
+DEV-0447,SRV-EAS-0447,Windows Server,2022,2026-10-03,Coral Badger,Eastport
+DEV-0448,SRV-SOU-0448,Windows Server,2016,2026-06-01,Copper Fox,Westbrook
+DEV-0449,SRV-EAS-0449,Windows Server,2019,2026-12-02,Blue Heron,Southmere
+DEV-0450,SRV-NOR-0450,Windows Server,2022,2026-09-18,Copper Fox,Eastport
+DEV-0451,UBU-EAS-0451,Ubuntu,22.04,2026-09-19,Onyx Crane,Eastport
+DEV-0452,SRV-NOR-0452,Windows Server,2019,2026-11-05,Amber Finch,Eastport
+DEV-0453,RHEL-WES-0453,RHEL,8,2026-11-28,Amber Finch,Eastport
+DEV-0454,SRV-SOU-0454,Windows Server,2022,2026-11-13,Jade Lynx,Westbrook
+DEV-0455,UBU-SOU-0455,Ubuntu,18.04,2025-12-14,Jade Lynx,Southmere
+DEV-0456,SRV-WES-0456,Windows Server,2019,2026-10-09,Onyx Crane,Northvale
+DEV-0457,RHEL-SOU-0457,RHEL,8,2026-01-16,Amber Finch,Southmere
+DEV-0458,SRV-NOR-0458,Windows Server,2019,2026-10-22,Amber Finch,Eastport
+DEV-0459,WIN10-WES-0459,Windows 10,22H2,2026-11-10,Jade Lynx,Eastport
+DEV-0460,SRV-EAS-0460,Windows Server,2012 R2,2026-11-01,Coral Badger,Eastport
+DEV-0461,UBU-SOU-0461,Ubuntu,18.04,2026-10-04,Jade Lynx,Westbrook
+DEV-0462,RHEL-WES-0462,RHEL,8,2026-09-22,Onyx Crane,Eastport
+DEV-0463,RHEL-EAS-0463,RHEL,8,2026-10-29,Silver Otter,Westbrook
+DEV-0464,WIN11-NOR-0464,Windows 11,24H2,2026-10-05,Blue Heron,Northvale
+DEV-0465,RHEL-NOR-0465,RHEL,7,2026-08-20,Coral Badger,Eastport
+DEV-0466,RHEL-NOR-0466,RHEL,7,2026-11-14,Silver Otter,Northvale
+DEV-0467,SRV-WES-0467,Windows Server,2012 R2,2026-10-10,Iron Wren,Northvale
+DEV-0468,UBU-WES-0468,Ubuntu,22.04,2026-09-23,Onyx Crane,Northvale
+DEV-0469,WIN10-WES-0469,Windows 10,22H2,2026-10-06,Blue Heron,Northvale
+DEV-0470,UBU-SOU-0470,Ubuntu,20.04,2026-11-08,Blue Heron,Westbrook
+DEV-0471,WIN11-NOR-0471,Windows 11,24H2,2026-07-21,Silver Otter,Eastport
+DEV-0472,SRV-SOU-0472,Windows Server,2012 R2,2026-09-25,Iron Wren,Southmere
+DEV-0473,SRV-SOU-0473,Windows Server,2022,2026-12-03,Coral Badger,Westbrook
+DEV-0474,UBU-EAS-0474,Ubuntu,22.04,2026-11-12,Jade Lynx,Northvale
+DEV-0475,RHEL-NOR-0475,RHEL,7,2026-09-21,Copper Fox,Westbrook
+DEV-0476,SRV-WES-0476,Windows Server,2022,2026-10-26,Blue Heron,Northvale
+DEV-0477,RHEL-NOR-0477,RHEL,8,2026-11-22,Onyx Crane,Westbrook
+DEV-0478,RHEL-NOR-0478,RHEL,7,2026-11-01,Blue Heron,Eastport
+DEV-0479,SRV-WES-0479,Windows Server,2012 R2,2025-11-27,Jade Lynx,Northvale
+DEV-0480,WIN11-SOU-0480,Windows 11,23H2,2026-09-17,Blue Heron,Eastport
+DEV-0481,SRV-EAS-0481,Windows Server,2019,2026-09-05,Silver Otter,Westbrook
+DEV-0482,WIN11-EAS-0482,Windows 11,23H2,2026-11-05,Amber Finch,Westbrook
+DEV-0483,RHEL-SOU-0483,RHEL,7,2026-10-05,Coral Badger,Eastport
+DEV-0484,RHEL-SOU-0484,RHEL,8,2026-08-04,Blue Heron,Northvale
+DEV-0485,SRV-NOR-0485,Windows Server,2022,2026-11-14,Iron Wren,Westbrook
+DEV-0486,SRV-SOU-0486,Windows Server,2019,2026-12-10,Onyx Crane,Westbrook
+DEV-0487,SRV-WES-0487,Windows Server,2012 R2,2026-03-15,Coral Badger,Eastport
+DEV-0488,RHEL-WES-0488,RHEL,7,2026-09-30,Copper Fox,Southmere
+DEV-0489,SRV-NOR-0489,Windows Server,2012 R2,2026-12-04,Jade Lynx,Eastport
+DEV-0490,SRV-EAS-0490,Windows Server,2022,2026-09-23,Coral Badger,Southmere
+DEV-0491,SRV-NOR-0491,Windows Server,2019,2026-07-21,Blue Heron,Southmere
+DEV-0492,UBU-SOU-0492,Ubuntu,18.04,2026-10-28,Copper Fox,Eastport
+DEV-0493,WIN11-WES-0493,Windows 11,23H2,2026-11-20,Onyx Crane,Westbrook
+DEV-0494,WIN11-NOR-0494,Windows 11,23H2,2026-12-10,Iron Wren,Northvale
+DEV-0495,UBU-SOU-0495,Ubuntu,22.04,2026-09-28,Coral Badger,Northvale
+DEV-0496,SRV-WES-0496,Windows Server,2016,2026-10-22,Copper Fox,Eastport
+DEV-0497,UBU-EAS-0497,Ubuntu,22.04,2025-12-21,Coral Badger,Eastport
+DEV-0498,WIN11-SOU-0498,Windows 11,24H2,2026-11-09,Jade Lynx,Westbrook
+DEV-0499,WIN11-EAS-0499,Windows 11,24H2,2026-12-05,Coral Badger,Southmere
+DEV-0500,SRV-WES-0500,Windows Server,2022,2026-11-05,Copper Fox,Southmere
