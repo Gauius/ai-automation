@@ -5,6 +5,10 @@ Ask it "CVE-2024-3400 was found on SRV-WEB-01. Is it urgent and who should fix i
 
 > All hosts, teams and emails are fake sample data. No real company data is used.
 
+## demo
+
+https://github.com/user-attachments/assets/6a2df4e4-e91d-41c6-9f0c-81eca75e362b
+
 ## Why an agent (and not a workflow)?
 
 My [Vulnerability Patch Assistant](../vulnerability-patch-assistant/) is a workflow: the steps are the same every week, so a fixed flow is the right design.
