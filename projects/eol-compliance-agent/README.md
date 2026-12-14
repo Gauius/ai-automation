@@ -116,6 +116,10 @@ The agent can run on a schedule without anyone typing a question. [n8n](https://
                              api.py (FastAPI) -> agent loop -> Claude + tools
 ```
 
+The workflow in the n8n editor after a successful run. Green nodes ran; the `true` branch went to `sendEOLReport` and `sendAlert` did not run:
+
+![n8n workflow: schedule or manual trigger, HTTP Request, If, two Slack nodes](n8n/screenshots/workflow.png)
+
 1. **Schedule.** `WeeklyAtMon9am` fires every Monday at 09:00. A `ManualTrigger` node feeds the same HTTP node for test runs.
 2. **HTTP Request (`callEOLAgent`).** Sends `POST http://host.docker.internal:8000/ask` with a fixed question ("Which teams have Windows 10 devices past end of life? Do not draft a notice for each team. Answer as a short bullet list, no tables."). The timeout is 120 seconds because a run calls the model several times. The API key is not in the workflow: the node points at an n8n **Header Auth** credential.
 3. **`/ask`.** The service checks `X-API-Key`, runs the agent and returns JSON: `answer`, `status`, `tool_calls`, `steps`, tokens, `cost_usd` and `notices`.
