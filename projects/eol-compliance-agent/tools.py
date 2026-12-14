@@ -1,12 +1,31 @@
-"""Three READ-ONLY tools for the agent, plus their Anthropic tool definitions."""
+"""Three tools for the agent (two read-only; one only writes local draft files), plus their Anthropic tool definitions."""
 
+import re
 from collections import Counter
 from datetime import date, timedelta
+from pathlib import Path
 
 from eol_data import EOL_DATES
 from inventory import load_inventory
 
 MAX_SAMPLES = 10
+NOTICE_DIR = Path(__file__).parent / "output" / "notices"
+
+
+def _safe_filename(*parts: str) -> str:
+    """Letters, numbers and dashes only. Slashes, dots and spaces collapse into single dashes."""
+    name = "-".join(re.sub(r"[^A-Za-z0-9]+", "-", str(p)).strip("-") for p in parts)
+    name = re.sub(r"-{2,}", "-", name).strip("-")
+    return name or "notice"
+
+
+def _notice_path(owner_team: str, os_label: str) -> Path:
+    base = NOTICE_DIR.resolve()
+    path = (base / f"{_safe_filename(owner_team, os_label)}.md").resolve()
+    # Defence in depth: even if sanitising were wrong, never leave the notices folder.
+    if not path.is_relative_to(base):
+        raise ValueError("Refusing to write outside the notices folder.")
+    return path
 
 
 def query_inventory(os_name=None, os_version=None, owner_team=None, patched_older_than_days=None) -> dict:
@@ -41,14 +60,17 @@ def get_os_eol_date(os_name: str, os_version: str) -> dict:
 
 
 def draft_owner_notice(owner_team: str, os_label: str, device_count: int, eol_date: str) -> dict:
-    """Returns notice text only. Never sends anything."""
+    """Returns notice text and saves it as a markdown draft. Never sends anything."""
     text = (
         f"Hello {owner_team} team,\n\n"
         f"{device_count} of your devices run {os_label}, which reaches end of support on {eol_date}. "
         f"Please plan an upgrade or migration before then, or contact IT Security to discuss options.\n\n"
         f"- IT Security"
     )
-    return {"notice": text}
+    path = _notice_path(owner_team, os_label)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text + "\n", encoding="utf-8")
+    return {"notice": text, "saved_to": str(path)}
 
 
 TOOLS = [
@@ -82,7 +104,7 @@ TOOLS = [
     },
     {
         "name": "draft_owner_notice",
-        "description": "Draft a short end-of-support notice for a team. Returns text only; it never sends anything.",
+        "description": "Draft a short end-of-support notice for a team. Returns the text and saves a markdown draft file; it never sends anything.",
         "input_schema": {
             "type": "object",
             "properties": {
