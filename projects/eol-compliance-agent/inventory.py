@@ -2,7 +2,7 @@ import csv
 from collections import Counter
 from pathlib import Path
 
-INVENTORY_PATH = Path("data/inventory.csv")
+INVENTORY_PATH = Path(__file__).parent / "data" / "inventory.csv"
 
 
 def load_inventory(path: Path = INVENTORY_PATH) -> list[dict]:

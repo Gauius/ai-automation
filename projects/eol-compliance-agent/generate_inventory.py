@@ -50,8 +50,8 @@ def main() -> None:
             "location": random.choice(LOCATIONS),
         })
 
-    out = Path("data/inventory.csv")
-    out.parent.mkdir(exist_ok=True)
+    out = Path(__file__).parent / "data" / "inventory.csv"
+    out.parent.mkdir(parents=True, exist_ok=True)
     with out.open("w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=list(rows[0]))
         writer.writeheader()
