@@ -1,0 +1,230 @@
+{
+  "name": "w8-WeeklyEOLReport",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -384,
+        -64
+      ],
+      "id": "52259888-d2b7-490f-8341-adac88325fd8",
+      "name": "ManualTrigger"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8000/ask",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"question\": \"Which teams have Windows 10 devices past end of life? Do not draft a notice for each team. Answer as a short bullet list, no tables.\"}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        -128,
+        0
+      ],
+      "id": "67a2d423-166f-42ac-9832-6fa1efead8a2",
+      "name": "callEOLAgent",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "8yrRNbiUlaDNlUAG",
+          "name": "EOL_AGENT_API_KEY"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "da4e261b-613b-48ed-bce7-4c52b7f02a38",
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "end_turn",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        64,
+        0
+      ],
+      "id": "4c9ce347-cbef-41dc-b53f-535dd67cfc00",
+      "name": "ifEndTurn"
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#helpdesk-triage-bot",
+          "mode": "name"
+        },
+        "text": "=📋 Weekly EOL report {{ $json.answer }}  \n📝 {{ $json.notices.length }} notice drafts ready for review in output/notices 💰 Cost: ${{ $json.cost_usd.toFixed(4) }} | Steps: {{ $json.steps }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.7,
+      "position": [
+        288,
+        -96
+      ],
+      "id": "9863d76a-ee6e-44fe-bdb9-346ead73f0c5",
+      "name": "sendEOLReport",
+      "webhookId": "83aacaaa-21a2-4567-abd6-b8c913b51ae7",
+      "credentials": {
+        "slackApi": {
+          "id": "yjLwiQ18vbmZm76B",
+          "name": "Slack - Triage Bot"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#helpdesk-triage-bot",
+          "mode": "name"
+        },
+        "text": "=⚠️ EOL agent run ended with status {{ $json.status }}",
+        "otherOptions": {}
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.7,
+      "position": [
+        288,
+        112
+      ],
+      "id": "6aa1361c-4877-4652-991f-1e2bd48c36f2",
+      "name": "sendAlert",
+      "webhookId": "14e39f5c-4872-4f77-ae51-894f8eba0a9d",
+      "credentials": {
+        "slackApi": {
+          "id": "yjLwiQ18vbmZm76B",
+          "name": "Slack - Triage Bot"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "triggerAtDay": [
+                1
+              ],
+              "triggerAtHour": 9
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -384,
+        128
+      ],
+      "id": "0d051fd7-630c-4aa4-b727-996dd7f81051",
+      "name": "WeeklyAtMon9am"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "ManualTrigger": {
+      "main": [
+        [
+          {
+            "node": "callEOLAgent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "callEOLAgent": {
+      "main": [
+        [
+          {
+            "node": "ifEndTurn",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ifEndTurn": {
+      "main": [
+        [
+          {
+            "node": "sendEOLReport",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "sendAlert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "WeeklyAtMon9am": {
+      "main": [
+        [
+          {
+            "node": "callEOLAgent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "7071260f-9722-43d7-9963-0d250b575c03",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "46cb5f5af39929c1066e56ab86b0d9bcffc183ba8923e4793a31f3ee204b92b6"
+  },
+  "nodeGroups": [],
+  "id": "UQmVdalxAHliKo7R",
+  "tags": [
+    {
+      "updatedAt": "2026-12-13T08:26:17.380Z",
+      "createdAt": "2026-12-13T08:26:17.380Z",
+      "id": "dgJrvbQFM6XII5YZ",
+      "name": "gmail-projects"
+    }
+  ]
+}

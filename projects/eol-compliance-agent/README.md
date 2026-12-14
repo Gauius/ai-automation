@@ -102,6 +102,51 @@ Measured from `logs/runs.jsonl` for this same question (4-5 steps, 11-12 tool ca
 
 At the prices set in `agent.py` (0.10 USD per million input tokens, 0.50 USD per million output tokens), that is about **$0.0024-$0.0032 per run**, under a third of a cent. The prices were verified against Anthropic's pricing page on 2026-12-14. Token counts come straight from the API response, and the dollar figure is still an estimate.
 
+## Use case: n8n + Python
+
+The agent can run on a schedule without anyone typing a question. [n8n](https://n8n.io) calls the Python service (`api.py`), checks how the run ended, and posts the result to Slack. The exported workflow is [`n8n/w8-WeeklyEOLReport.json`](n8n/w8-WeeklyEOLReport.json) (import it in n8n with "Import from file").
+
+```
+ Schedule (Mon 09:00)        HTTP Request                  If status = end_turn
+ [or Manual trigger] ------> POST /ask             ------> |
+                             Header Auth credential        +-- yes --> Slack: weekly EOL report
+                             (X-API-Key)                   |
+                                    |                      +-- no  --> Slack: "run ended with status ..."
+                                    v
+                             api.py (FastAPI) -> agent loop -> Claude + tools
+```
+
+1. **Schedule.** `WeeklyAtMon9am` fires every Monday at 09:00. A `ManualTrigger` node feeds the same HTTP node for test runs.
+2. **HTTP Request (`callEOLAgent`).** Sends `POST http://host.docker.internal:8000/ask` with a fixed question ("Which teams have Windows 10 devices past end of life? Do not draft a notice for each team. Answer as a short bullet list, no tables."). The timeout is 120 seconds because a run calls the model several times. The API key is not in the workflow: the node points at an n8n **Header Auth** credential.
+3. **`/ask`.** The service checks `X-API-Key`, runs the agent and returns JSON: `answer`, `status`, `tool_calls`, `steps`, tokens, `cost_usd` and `notices`.
+4. **If (`ifEndTurn`).** Checks `status == "end_turn"`, meaning the agent finished normally.
+5. **Slack.** On success `sendEOLReport` posts the answer, the number of notice drafts and the cost. Otherwise `sendAlert` posts that the run ended with another status (for example `max_tokens` or `error`).
+
+The question tells the agent not to draft notices, so the Slack message shows "0 notice drafts". If you ask for drafts, they are saved as files in `output/notices/` on the machine running the API, and the message reports how many.
+
+### Set it up
+
+1. Put a long random value in `EOL_AGENT_API_KEY` in `.env` and start the API: `uv run uvicorn api:app`.
+2. In n8n, create a **Header Auth** credential named `EOL_AGENT_API_KEY`. Set the header name to `X-API-Key` and the value to the same secret.
+3. Create a Slack credential (the workflow expects one named `Slack - Triage Bot`) and set the channel in both Slack nodes.
+4. Import the workflow, check the URL in `callEOLAgent` (`host.docker.internal` is for n8n running in Docker and the API on the same machine), then run it with the manual trigger before activating the schedule.
+
+### Result in Slack
+
+![Weekly EOL report posted to Slack](n8n/screenshots/slack-eol-report.png)
+
+The report lists the fake teams and their Windows 10 device counts, then the notice count (0 here), the cost of the run (about a tenth of a cent) and the number of agent steps.
+
+### Keeping the workflow file safe to commit
+
+The export contains no secrets. Credentials appear only as a type, an internal id and a name (`httpHeaderAuth` / `EOL_AGENT_API_KEY`, `slackApi` / `Slack - Triage Bot`); the key and the Slack token stay inside n8n. `pinData` (saved test output) is empty. Before committing a new export, check that it still has no keys or tokens and that `pinData` is `{}`.
+
+### Limits of this setup
+
+- n8n's HTTP Request node fails the run on a 401, 422 or 503 response, so a wrong key, an over-long question or a misconfigured server produces an n8n execution error, not a Slack alert. The alert branch only covers runs that returned HTTP 200 with another `status`.
+- `uvicorn api:app` listens on the local machine only by default. If n8n in Docker can't reach it, you may need `--host 0.0.0.0`, which exposes the API to your network. It is protected by the API key but has no HTTPS and no rate limiting.
+- The Slack channel name and the n8n credential ids in the JSON are specific to one n8n instance and will need changing when you import it elsewhere.
+
 ## Security design
 
 - **Read-only queries.** `query_inventory` and `get_os_eol_date` only read local files. Nothing in the agent can change the inventory.
