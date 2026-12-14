@@ -168,6 +168,8 @@ The review in [docs/code-review-after-fixes.md](docs/code-review-after-fixes.md)
 - Notice filenames aren't length-limited, and a name that is a Windows reserved word could fail on Windows. Both come back as tool errors.
 - `logs/runs.jsonl` stores the question and tool inputs in plain text. It is git-ignored, but don't put secrets in questions.
 - Nothing caps tool calls per step, only steps per run.
+- In `api.py`, a run that ends with `status: "error"` (for example when the Anthropic API fails) still returns HTTP 200, with the status in the response body. Clients must check `status`, not just the HTTP code.
+- `api.py` has no rate limiting. Anyone holding `EOL_AGENT_API_KEY` can call `/ask` as often as they like, and every call costs money.
 - The team lookup is case-insensitive, so two teams that differ only by case would shadow each other.
 - Text cleaning is best-effort (see the security design): bare domains, emails and HTML pass through.
 - In the fake data, a hostname's location code can differ from its `location` column, and the generator's reference date is fixed while the tools use today's date.

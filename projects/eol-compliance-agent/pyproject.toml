@@ -5,11 +5,14 @@ description = "Minimal Claude API hello-world"
 requires-python = ">=3.12"
 dependencies = [
     "anthropic>=2.20.0",
+    "fastapi>=0.168.0",
     "python-dotenv>=1.2.4",
+    "uvicorn>=0.56.0",
 ]
 
 [dependency-groups]
 dev = [
+    "httpx>=0.29.0",
     "pytest>=8",
 ]
 

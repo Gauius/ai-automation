@@ -36,7 +36,9 @@ def final_text(response) -> str:
 
 
 def run(question: str, client, log_dir: Path = LOG_DIR) -> dict:
-    """Run the agent loop for one question. The summary and the runs.jsonl line are always written."""
+    """Run the agent loop for one question. The summary and the runs.jsonl line are always written.
+
+    Returns the log record plus the final 'answer' text."""
     # The conversation starts with the user's question
     messages = [{"role": "user", "content": question}]
 
@@ -45,6 +47,8 @@ def run(question: str, client, log_dir: Path = LOG_DIR) -> dict:
     output_tokens = 0
     steps = 0
     tool_log = []  # one entry per tool call
+    notices = []  # filenames of notice drafts created during this run
+    answer = ""  # Claude's final text
     status = "max_steps"  # how the run ended: end_turn, error, interrupted, max_steps, or an unexpected stop_reason
     error = None
 
@@ -70,15 +74,16 @@ def run(question: str, client, log_dir: Path = LOG_DIR) -> dict:
             # Claude is finished: print the final answer and stop
             if response.stop_reason == "end_turn":
                 status = "end_turn"
-                print(final_text(response))
+                answer = final_text(response)
+                print(answer)
                 break
 
             # Anything other than a tool request (max_tokens, refusal, pause_turn...): show what we have and stop
             if response.stop_reason != "tool_use":
                 status = response.stop_reason
-                partial = final_text(response)
-                if partial:
-                    print(partial)
+                answer = final_text(response)
+                if answer:
+                    print(answer)
                 print(f"WARNING: stopped early, stop_reason={response.stop_reason!r}. The answer above may be incomplete.")
                 break
 
@@ -93,6 +98,8 @@ def run(question: str, client, log_dir: Path = LOG_DIR) -> dict:
                     # Run the matching function with Claude's inputs
                     output = FUNCTIONS[block.name](**block.input)
                     results.append({"type": "tool_result", "tool_use_id": block.id, "content": json.dumps(output)})
+                    if block.name == "draft_owner_notice" and isinstance(output, dict) and "saved_to" in output:
+                        notices.append(output["saved_to"])
                 except Exception as e:
                     errored = True
                     # Report the failure to Claude instead of crashing
@@ -129,6 +136,7 @@ def run(question: str, client, log_dir: Path = LOG_DIR) -> dict:
             "output_tokens": output_tokens,
             "cost_usd": cost,
             "tool_calls": tool_log,
+            "notices": notices,
         }
         try:
             log_dir.mkdir(parents=True, exist_ok=True)
@@ -136,7 +144,7 @@ def run(question: str, client, log_dir: Path = LOG_DIR) -> dict:
                 f.write(json.dumps(record) + "\n")
         except OSError as e:
             print(f"WARNING: could not write run log: {e}")
-    return record
+    return {**record, "answer": answer}  # the answer is returned but not written to the log
 
 
 def main(argv=None) -> None:

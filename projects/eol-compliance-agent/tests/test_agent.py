@@ -88,3 +88,19 @@ def test_interrupt_still_writes_log_line_and_propagates(tmp_path):
     with pytest.raises(KeyboardInterrupt):
         agent.run("q", client, log_dir=tmp_path)
     assert last_log_line(tmp_path)["status"] == "interrupted"
+
+
+def test_run_returns_answer_and_notice_filenames_but_logs_no_answer(tmp_path, monkeypatch):
+    monkeypatch.setattr(agent.tools, "NOTICE_DIR", tmp_path / "notices")
+    team = agent.tools.query_inventory(os_name="Windows 10", os_version="22H2")["by_owner_team"]
+    name = next(iter(team))
+    client = FakeClient(
+        reply("tool_use", tool_use("draft_owner_notice", owner_team=name, os_label="Windows 10 22H2",
+                                   device_count=team[name], eol_date="2025-10-14")),
+        reply("end_turn", text("Drafted one.")),
+    )
+    result = agent.run("q", client, log_dir=tmp_path)
+    assert result["answer"] == "Drafted one."
+    assert len(result["notices"]) == 1 and result["notices"][0].endswith(".md")
+    line = last_log_line(tmp_path)
+    assert line["notices"] == result["notices"] and "answer" not in line
