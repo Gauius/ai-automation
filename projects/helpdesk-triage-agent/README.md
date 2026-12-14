@@ -3,10 +3,10 @@
 Reads a helpdesk inbox every morning, classifies each email, takes the right safe action per type, sends anything risky to a human, and posts a daily summary to Slack.
 
 > All emails, people, hosts and links are fake sample data (`example.*` domains). No real company data is used. No email is sent and no account is changed.
->
-> ## Demo
->
-> https://github.com/user-attachments/assets/d079e8a9-d009-4018-a079-17a8181c14d3
+
+## Demo
+
+https://github.com/user-attachments/assets/d079e8a9-d009-4018-a079-17a8181c14d3
 
 ![Slack daily summary](screenshots/slack-summary.png)
 
