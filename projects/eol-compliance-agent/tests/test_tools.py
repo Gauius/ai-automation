@@ -57,10 +57,10 @@ def test_path_traversal_stays_inside_notices_dir(notices, monkeypatch, tmp_path)
 
     result = tools.draft_owner_notice("../../evil", "Windows 10 22H2", 1, "2025-10-14")
 
-    saved = tools.Path(result["saved_to"]).resolve()
-    assert saved.is_relative_to(notices.resolve())
-    assert saved.exists()
-    assert [p.name for p in tmp_path.rglob("*.md")] == [saved.name]
+    saved = result["saved_to"]
+    assert saved == tools.Path(saved).name  # a bare filename, no directories
+    assert (notices / saved).exists()
+    assert [p.name for p in tmp_path.rglob("*.md")] == [saved]  # the only file written anywhere under tmp
 
 
 def test_text_fields_are_stripped_of_newlines_urls_and_links(notices, monkeypatch):
@@ -105,3 +105,18 @@ def test_notice_for_future_eol_says_reaches(notices, monkeypatch):
     text = tools.draft_owner_notice("Blue Heron", "Windows 10 22H2", 1, eol.isoformat())["notice"]
     assert f"reaches end of support on {eol.isoformat()}." in text
     assert "days ago" not in text and "reached" not in text
+
+
+def test_string_device_count_is_compared_as_int(notices):
+    team, count = real_team_and_count()
+    result = tools.draft_owner_notice(team, "Windows 10 22H2", str(count), "2025-10-14")
+    assert "corrections" not in result
+    bad = tools.draft_owner_notice(team, "Windows 10 22H2", "many", "2025-10-14")
+    assert any("device_count" in c for c in bad["corrections"])
+
+
+def test_saved_to_is_only_the_filename(notices):
+    team, count = real_team_and_count()
+    saved = tools.draft_owner_notice(team, "Windows 10 22H2", count, "2025-10-14")["saved_to"]
+    assert saved == tools.Path(saved).name
+    assert (notices / saved).exists()

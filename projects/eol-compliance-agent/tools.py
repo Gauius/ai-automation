@@ -108,7 +108,11 @@ def draft_owner_notice(owner_team: str, os_label: str, device_count: int, eol_da
         return {"error": f"{team} has no devices running {os_name} {os_version}."}
 
     corrections = []
-    if device_count != real_count:
+    try:
+        claimed_count = int(device_count)
+    except (TypeError, ValueError):
+        claimed_count = None
+    if claimed_count != real_count:
         corrections.append(f"device_count {_clean_text(device_count)} ignored; inventory says {real_count}")
     if eol_date != real_eol:
         corrections.append(f"eol_date {_clean_text(eol_date)} ignored; EOL table says {real_eol}")
@@ -130,7 +134,7 @@ def draft_owner_notice(owner_team: str, os_label: str, device_count: int, eol_da
         )
     text = f"Hello {_clean_text(team)} team,\n\n{status}\n\n- IT Security"
     path = _write_notice(team, label, text)
-    result = {"notice": text, "saved_to": str(path)}
+    result = {"notice": text, "saved_to": path.name}
     if corrections:
         result["corrections"] = corrections
     return result

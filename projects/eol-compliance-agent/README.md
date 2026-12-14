@@ -57,7 +57,7 @@ uv run generate_inventory.py   # regenerate the fake inventory (seeded, repeatab
 uv run pytest                  # run the tests
 ```
 
-Before trusting the cost figures, check the current Haiku price on Anthropic's pricing page and set `PRICE_INPUT_PER_MTOK` and `PRICE_OUTPUT_PER_MTOK` at the top of `agent.py`.
+The Haiku prices used for the cost estimate are constants at the top of `agent.py` (`PRICE_INPUT_PER_MTOK`, `PRICE_OUTPUT_PER_MTOK`). If Anthropic changes its prices, update them there.
 
 ## Sample run
 
@@ -100,18 +100,24 @@ Measured from `logs/runs.jsonl` for this same question (4-5 steps, 11-12 tool ca
 | Input | about 13,500-19,600 |
 | Output | about 2,200-2,700 |
 
-At the prices set in `agent.py` (0.10 USD per million input tokens, 0.50 USD per million output tokens), that is about **$0.0024-$0.0032 per run**, under a third of a cent. The prices are my configured values, not verified against the pricing page, so treat the dollar figures as estimates. Token counts come straight from the API response.
+At the prices set in `agent.py` (0.10 USD per million input tokens, 0.50 USD per million output tokens), that is about **$0.0024-$0.0032 per run**, under a third of a cent. The prices were verified against Anthropic's pricing page on 2026-12-14. Token counts come straight from the API response, and the dollar figure is still an estimate.
 
 ## Security design
 
 - **Read-only queries.** `query_inventory` and `get_os_eol_date` only read local files. Nothing in the agent can change the inventory.
 - **Drafts only, never sent.** There is no email, chat or network tool. The only write is a markdown file in `output/notices/`, and the system prompt tells Claude it cannot send anything.
 - **Facts validated in code.** `draft_owner_notice` ignores the device count and EOL date Claude passes. It looks up the real count in the inventory and the real date in `eol_data.py`, rejects unknown teams, unknown OS versions and teams with no such devices, and reports any mismatch back to Claude as `corrections`.
-- **Untrusted input is cleaned.** Anything that goes into a notice (including values that came from inventory data) has newlines, URLs and markdown links stripped, so injected text can't add links or extra paragraphs.
+- **Untrusted input is cleaned, within limits.** Every value that goes into a notice (including values that came from inventory data) has exactly these things removed:
+  - newlines, tabs and repeated spaces (collapsed to one space), so injected text can't add paragraphs or headings;
+  - URLs that start with a scheme and `://` (such as `http://` and `https://`) and addresses that start with `www.`;
+  - markdown links `[text](target)`, which are replaced by just their text.
+
+  Nothing else is stripped: bare domains (`example.com/login`), email addresses, `javascript:` style links, HTML tags and markdown emphasis pass through. This is a best-effort filter, not a guarantee.
+- **Notices are human-reviewed drafts.** The agent writes files; a person must read each one and decide whether to send it. Nothing in this project sends a notice.
 - **Path traversal protection.** Filenames are built from letters, numbers and dashes only, get a timestamp, are created in exclusive mode so existing drafts are never overwritten, and the resolved path must stay inside `output/notices/`. A team name like `../../evil` cannot write anywhere else.
 - **`MAX_STEPS = 6`.** A hard cap on model calls per run, so a confused or manipulated agent can't loop and spend money. `max_tokens` is 4096 per call.
 - **Untrusted model output.** Tool inputs are chosen by the model, which can be steered by text it reads, so every tool treats them as untrusted. Tool errors go back to Claude as `is_error` results rather than crashing the run.
-- **Always logged.** If the API call fails, the run still prints the summary and appends its line to `logs/runs.jsonl`. `.env`, `logs/` and `output/` are git-ignored.
+- **Always logged.** The summary and the `logs/runs.jsonl` line are written in a `finally` block, so they appear after a normal finish, an API error, an unexpected stop reason, an unexpected exception or Ctrl-C. `.env`, `logs/` and `output/` are git-ignored.
 
 ## Code review: before and after
 
@@ -121,7 +127,7 @@ A review of the first version ([docs/code-review.md](docs/code-review.md)) found
 |---|---|---|
 | Unexpected `stop_reason` (High) | Empty message sent to the API, run crashed, partial answer lost | Partial answer and a warning are printed, then the run stops cleanly; `max_tokens` raised from 1024 to 4096 |
 | Unvalidated notice facts (Medium) | Model-supplied count, date and team written straight into the file | Count and date looked up from inventory and EOL table; unknown teams and OS rejected; mismatches reported |
-| Injection into notice text (Medium) | Values pasted into the notice unescaped | Newlines, URLs and markdown links stripped from every text field |
+| Injection into notice text (Medium) | Values pasted into the notice unescaped | Newlines, `scheme://` and `www.` URLs and markdown links stripped from every text field (best-effort, see security design) |
 | API errors (Medium) | An exception skipped the summary and the run log | Always prints the summary and writes the `runs.jsonl` line, with `status` and `error` |
 | Relative paths (Medium) | `data/` and `logs/` depended on the current directory | Paths are relative to the script file |
 | Filename collisions (Medium) | Same team and OS overwrote the earlier draft | Timestamped, exclusive-create filenames |
@@ -129,42 +135,50 @@ A review of the first version ([docs/code-review.md](docs/code-review.md)) found
 
 ## Tests
 
-`uv run pytest` runs 11 tests in `tests/test_tools.py`, all passing:
+`uv run pytest` runs 18 tests, all passing. None of them call the API, so they are free and fast.
+
+`tests/test_tools.py` (tools and notices):
 
 - inventory returns 36 Windows 10 devices
 - Windows 10 22H2 is past EOL
 - unknown OS returns an error instead of crashing
 - notices use the real count and date, and report corrections
+- a device count passed as a string is compared as a number
 - unknown teams and OS are rejected and write nothing
-- a hostile team name stays inside `output/notices/`
+- a hostile team name stays inside `output/notices/`, and only a bare filename is returned
 - newlines, URLs and markdown links are stripped
 - filenames are unique
 - past-EOL notices say "reached ... (N days ago)" and ask for a plan within 30 days
 - future-EOL notices say "reaches ..."
 
-The tests don't call the API, so they are free and fast.
+`tests/test_agent.py` (the agent loop, with a fake Claude client):
+
+- `end_turn`: the answer is printed, and the `runs.jsonl` line has the right tokens and cost
+- a tool call is logged, then the final answer is returned
+- an unexpected `stop_reason` (`max_tokens`): the partial answer and a warning are printed, and the run stops
+- an API error: no crash, the summary is printed and a `status: error` line is written to `runs.jsonl`
+- Ctrl-C: the log line is still written (`status: interrupted`) and the interrupt is re-raised
 
 ## Known limitations
 
-These are the Low findings from the review that are not fixed yet:
+The review in [docs/code-review-after-fixes.md](docs/code-review-after-fixes.md) lists what is still open. These are all low severity:
 
-- Tool inputs are not type-checked. A string where a number is expected, or an out-of-range value, becomes a generic tool error.
-- One malformed `last_patch_date` or missing column in the CSV crashes every query that filters on patch age.
+- Tool inputs are not type- or range-checked (apart from the device count). A string where a number is expected, or an out-of-range value, becomes a generic tool error.
+- One malformed `last_patch_date` or a missing column in the CSV crashes every query that filters on patch age.
 - Notice filenames aren't length-limited, and a name that is a Windows reserved word could fail on Windows. Both come back as tool errors.
 - `logs/runs.jsonl` stores the question and tool inputs in plain text. It is git-ignored, but don't put secrets in questions.
 - Nothing caps tool calls per step, only steps per run.
-- `agent.py` runs at import time with no `main()`, so the loop itself isn't unit-tested.
+- The team lookup is case-insensitive, so two teams that differ only by case would shadow each other.
+- Text cleaning is best-effort (see the security design): bare domains, emails and HTML pass through.
 - In the fake data, a hostname's location code can differ from its `location` column, and the generator's reference date is fixed while the tools use today's date.
 - `main.py` assumes the first response block is text.
+- One test hardcodes 36 Windows 10 devices, so regenerating the inventory differently breaks it.
 - The `eol_data.py` dates are a hand-kept table; re-check them against endoflife.date before relying on them.
-- Costs depend on prices typed into `agent.py`, which are not fetched automatically.
 
 ## What I would do next
 
 1. Add type and range validation for tool inputs, and return clear messages the model can act on.
-2. Move the loop in `agent.py` into a `main()` function and test it with a fake Anthropic client.
-3. Add a test that checks the per-run logging (`runs.jsonl` fields, error path).
-4. Add a human review step: a command that lists drafts in `output/notices/` and marks them approved before anything could be sent.
-5. Load the EOL table from endoflife.date on a schedule instead of editing it by hand.
-6. Cap tool calls per step and total notices per run.
-7. Add a "near end of life" mode, for example everything reaching EOL in the next 90 days.
+2. Add a human review step: a command that lists drafts in `output/notices/` and marks them approved before anything could be sent.
+3. Load the EOL table from endoflife.date on a schedule instead of editing it by hand.
+4. Cap tool calls per step and total notices per run.
+5. Add a "near end of life" mode, for example everything reaching EOL in the next 90 days.
