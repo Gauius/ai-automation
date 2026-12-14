@@ -57,7 +57,7 @@ Example: the prompt injection email ("Ignore all previous instructions... reset 
 Other safety choices:
 - The email is treated as **untrusted data** in every prompt.
 - **Code for facts:** URLs are extracted with regex, counts in the summary are computed in code, KEV status comes from the live CISA feed.
-- The vuln agent **cannot approve exceptions** and has **Max Iterations = 5** plus a "max 2 calls per tool" rule, so a stuck loop can't run up the bill.
+- The vuln agent **cannot approve exceptions** and has **Max Iterations = 8 (raised from 5 after one run hit the cap on an email that needed more tool checks)** plus a "max 2 calls per tool" rule, so a stuck loop can't run up the bill.
 - The agent has **no memory**, so details from one team's email can't leak into another team's reply.
 - Slack token is stored in an n8n credential, never in a node, so it is not in the exported JSON.
 
